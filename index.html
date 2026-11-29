@@ -707,10 +707,11 @@ These are future development opportunities, not claims of existing products or s
 <div id="previewMedia"></div>    
 </div>    
 </div>        
+
   
 <script>
 /* =========================================================
-   KREXO — GLOBAL MULTILINGUAL ENGINE
+   KREXO — SINGLE LANGUAGE ENGINE
    ID / EN / ZH
    ========================================================= */
 
@@ -731,19 +732,19 @@ const CONFIG={
   zh:{central:"6281436119855"}
  },
  catalog:[
-  {id:"infographic",category:"graphic",division:"graphic",title:"Desain Infografis",price:"Rp10K–50K",description:"Infographic and information visual design.",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=INFOGRAPHIC+PREVIEW"},
-  {id:"poster",category:"graphic",division:"graphic",title:"Desain Poster",price:"Rp10K–50K",description:"Poster design for events, promotions and visual communication.",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=POSTER+PREVIEW"},
-  {id:"ppt",category:"graphic",division:"graphic",title:"Desain PPT",price:"Rp10K–30K / 2 slides",description:"Presentation design with modern visual layouts.",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=PRESENTATION+PREVIEW"},
-  {id:"meme",category:"video",division:"video",title:"Editing Meme",price:"Rp10K–30K / min",description:"Meme and entertainment video editing.",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
-  {id:"vfx",category:"video",division:"video",title:"Editing VFX",price:"Rp350K+ / min",description:"Visual effects, compositing and cinematic editing.",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
-  {id:"daily",category:"programming",division:"programming",title:"Program untuk kebutuhan sehari-hari",price:"Rp150K+",description:"Software solutions for everyday needs.",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
-  {id:"business",category:"programming",division:"programming",title:"Program untuk bisnis",price:"Rp300K+",description:"Software solutions for business workflows.",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
-  {id:"security",category:"programming",division:"programming",title:"Cyber Security",price:"Rp180K–10Jt",description:"Authorized cybersecurity and defensive security work.",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"}
+  {id:"infographic",category:"graphic",division:"graphic",price:"Rp10K–50K",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=INFOGRAPHIC+PREVIEW"},
+  {id:"poster",category:"graphic",division:"graphic",price:"Rp10K–50K",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=POSTER+PREVIEW"},
+  {id:"ppt",category:"graphic",division:"graphic",price:"Rp10K–30K / 2 slides",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=PRESENTATION+PREVIEW"},
+  {id:"meme",category:"video",division:"video",price:"Rp10K–30K / min",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
+  {id:"vfx",category:"video",division:"video",price:"Rp350K+ / min",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
+  {id:"daily",category:"programming",division:"programming",price:"Rp150K+",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
+  {id:"business",category:"programming",division:"programming",price:"Rp300K+",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
+  {id:"security",category:"programming",division:"programming",price:"Rp180K–10Jt",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"}
  ],
  crew:[
   {initials:"YT",name:"Yuvaka T.",role:"Founder & Head of Creative",description:"Mengembangkan konsep dan ide kreatif KREXO.",skills:"Design • Concept • Editing • Strategy",code:"KREXO / 001"},
-  {initials:"LL",name:"Leonel L.",role:"Head of Technology",description:"Mengembangkan Program,AI,dan Cybersecurity KREXO.",skills:"Programming • Concept • CyberSecurity",code:"KREXO / 002"},
-  {initials:"DLD",name:"Derrick L.D.",role:"Head of Inovation",description:"Mengembangkan Program dan Inovasi baru",skills:"Programming • Concept • Editing • Inovate",code:"KREXO / 003"}
+  {initials:"LL",name:"Leonel L.",role:"Head of Technology",description:"Mengembangkan Program, AI, dan Cybersecurity KREXO.",skills:"Programming • Concept • CyberSecurity",code:"KREXO / 002"},
+  {initials:"DLD",name:"Derrick L.D.",role:"Head of Innovation",description:"Mengembangkan program dan inovasi baru.",skills:"Programming • Concept • Editing • Innovation",code:"KREXO / 003"}
  ]
 };
 
@@ -751,446 +752,234 @@ let currentLanguage="id";
 let currentFilter="all";
 
 /* =========================================================
-   BASELINE: SAVE ORIGINAL DOM TEXT
+   TRANSLATION TABLE
+   Format: ID | EN | ZH
    ========================================================= */
 
-const baselineText=new Map();
-const baselineAttributes=new Map();
+const T={
+ "Design. Video. Programming.":["Desain. Video. Pemrograman.","Design. Video. Programming.","设计。视频。编程。"],
+ "Creativity meets engineering.":["Kreativitas bertemu rekayasa.","Creativity meets engineering.","创意与工程相结合。"],
+ "Visual communication, branding, posters and digital design.":["Komunikasi visual, branding, poster dan desain digital.","Visual communication, branding, posters and digital design.","视觉传达、品牌、海报与数字设计。"],
+ "Editing, storytelling, motion and visual effects.":["Editing, storytelling, motion dan efek visual.","Editing, storytelling, motion and visual effects.","剪辑、叙事、动态与视觉特效。"],
+ "Software, applications and digital engineering.":["Perangkat lunak, aplikasi dan rekayasa digital.","Software, applications and digital engineering.","软件、应用程序与数字工程。"],
+ "Innovate Without Limits.":["Berinovasi Tanpa Batas.","Innovate Without Limits.","无限创新。"],
+ "KREXO transforms ideas into digital experiences through creativity,\n    technology and innovative solutions.":["KREXO mengubah ide menjadi pengalaman digital melalui kreativitas, teknologi dan solusi inovatif.","KREXO transforms ideas into digital experiences through creativity, technology and innovative solutions.","KREXO 通过创意、技术与创新解决方案，将想法转化为数字体验。"],
+ "International Communication":["Komunikasi Internasional","International Communication","国际交流"],
+ "Bahasa Indonesia":["Bahasa Indonesia","Indonesian","印度尼西亚语"],
+ "English":["English","English","英语"],
+ "Simplified Chinese":["Bahasa Mandarin Sederhana","Simplified Chinese","简体中文"],
+ "Indonesian market.":["Pasar Indonesia.","Indonesian market.","印度尼西亚市场。"],
+ "International communication.":["Komunikasi internasional.","International communication.","国际交流。"],
+ "Chinese-speaking market.":["Pasar berbahasa Mandarin.","Chinese-speaking market.","中文市场。"],
+ "All official translations should preserve the same meaning and brand identity.":["Semua terjemahan resmi harus mempertahankan makna dan identitas merek.","All official translations should preserve the same meaning and brand identity.","所有官方翻译应保持相同含义与品牌形象。"],
+ "Programming":["Pemrograman","Programming","编程"],
+ "Our Capabilities":["Kemampuan Kami","Our Capabilities","我们的能力"],
+ "Company Profile":["Profil Perusahaan","Company Profile","公司简介"],
+ "The creative minds behind every KREXO project.":["Para kreator di balik setiap proyek KREXO.","The creative minds behind every KREXO project.","每个 KREXO 项目背后的创意团队。"],
+ "Meet Our Crew.":["Kenali Tim Kami.","Meet Our Crew.","认识我们的团队。"],
+ "Innovate Without Limits.":["Berinovasi Tanpa Batas.","Innovate Without Limits.","无限创新。"],
 
-function captureBaseline(){
- const walker=document.createTreeWalker(
-  document.body,
-  NodeFilter.SHOW_TEXT
- );
+ "CREATIVE":["KREATIF","CREATIVE","创意"],
+ "TECH":["TEKNOLOGI","TECH","技术"],
+ "BUSINESS":["BISNIS","BUSINESS","商业"],
+ "Visuals":["Visual","Visuals","视觉"],
+ "Engineering":["Rekayasa","Engineering","工程"],
+ "Growth":["Pertumbuhan","Growth","增长"],
+ "Discover":["Jelajahi","Discover","探索"],
+ "Global Digital Studio":["Studio Digital Global","Global Digital Studio","全球数字工作室"],
+ "Our Expertise":["Keahlian Kami","Our Expertise","我们的专业领域"],
+ "What We ":["Apa yang Kami ","What We ","我们"],
+ "Create":["Ciptakan","Create","创造"],
+ "Ideas into ":["Ide Menjadi ","Ideas into ","将创意转化为"],
+ "Visuals.":["Visual.","Visuals.","视觉。"],
+ "Creativity into Reality.":["Kreativitas Menjadi Realita.","Creativity into Reality.","将创造力变为现实。"],
+ "KREXO transforms ideas into digital experiences through creativity,":["KREXO mengubah ide menjadi pengalaman digital melalui kreativitas,","KREXO transforms ideas into digital experiences through creativity,","KREXO 通过创意将想法转化为数字体验，"],
+ " technology and innovative solutions.":[" teknologi dan solusi inovatif."," technology and innovative solutions.","结合技术与创新解决方案。"],
+ "Start a Project ↗":["Mulai Proyek ↗","Start a Project ↗","开始项目 ↗"],
+ "Explore Catalog":["Jelajahi Katalog","Explore Catalog","探索服务目录"],
+ "Our Philosophy":["Filosofi Kami","Our Philosophy","我们的理念"],
+ "Kreativitas. Rekayasa.":["Kreativitas. Rekayasa.","Creativity. Engineering.","创意。工程。"],
+ "Explorasi. Xperience. Originalitas.":["Eksplorasi. Xperience. Originalitas.","Exploration. Xperience. Originality.","探索。体验。原创。"],
+ "Discover KREXO":["Kenali KREXO","Discover KREXO","了解 KREXO"],
+ "Our Capabilities":["Kemampuan Kami","Our Capabilities","我们的能力"],
+ "Our ":["Kami ","Our ","我们的"],
+ "Services":["Layanan","Services","服务"],
+ "Programming":["Pemrograman","Programming","编程"],
+ "Digital solutions built around ideas, creativity and technology.":["Solusi digital yang dibangun berdasarkan ide, kreativitas dan teknologi.","Digital solutions built around ideas, creativity and technology.","围绕创意、想法与技术打造的数字解决方案。"],
+ "Everyday Programs":["Program Kebutuhan Sehari-hari","Everyday Programs","日常程序"],
+ "Business Programs":["Program Bisnis","Business Programs","商业程序"],
+ "Cyber Security":["Keamanan Siber","Cyber Security","网络安全"],
+ "Meme Editing":["Editing Meme","Meme Editing","梗视频剪辑"],
+ "VFX Editing":["Editing VFX","VFX Editing","视觉特效剪辑"],
+ "Infographic":["Infografis","Infographic","信息图表"],
+ "Poster Design":["Desain Poster","Poster Design","海报设计"],
+ "PPT Design":["Desain PPT","PPT Design","演示文稿设计"],
+ "Program and software solutions for everyday needs.":["Solusi program dan perangkat lunak untuk kebutuhan sehari-hari.","Program and software solutions for everyday needs.","日常需求的软件解决方案。"],
+ "Software solutions designed for business workflows.":["Solusi perangkat lunak untuk alur kerja bisnis.","Software solutions designed for business workflows.","为商业工作流程设计的软件解决方案。"],
+ "Authorized security assessment and defensive security work.":["Penilaian keamanan dan pekerjaan keamanan defensif yang berizin.","Authorized security assessment and defensive security work.","经授权的安全评估与防御安全工作。"],
+ "Creative, entertaining and meme-style video editing.":["Editing video kreatif, hiburan dan bergaya meme.","Creative, entertaining and meme-style video editing.","创意、娱乐及梗风格视频剪辑。"],
+ "Visual effects, compositing and advanced video editing.":["Efek visual, compositing dan editing video tingkat lanjut.","Visual effects, compositing and advanced video editing.","视觉特效、合成与高级视频剪辑。"],
+ "Information presented through clear visual communication.":["Informasi yang disampaikan melalui komunikasi visual yang jelas.","Information presented through clear visual communication.","通过清晰的视觉方式呈现信息。"],
+ "Posters for events, promotions and visual communication.":["Poster untuk acara, promosi dan komunikasi visual.","Posters for events, promotions and visual communication.","活动、宣传及视觉传达海报。"],
+ "Presentation design with visual clarity and structure.":["Desain presentasi dengan visual dan struktur yang jelas.","Presentation design with visual clarity and structure.","具有清晰视觉与结构的演示文稿设计。"],
+ "Order":["Pesan","Order","下单"],
+ "Portfolio & Pricing":["Portofolio & Harga","Portfolio & Pricing","作品与价格"],
+ "Service ":["Layanan ","Service ","服务"],
+ "Catalog":["Katalog","Catalog","目录"],
+ "Explore our services, preview media and start your project.":["Jelajahi layanan, lihat media dan mulai proyek Anda.","Explore our services, preview media and start your project.","浏览服务、预览作品并开始项目。"],
+ "All":["Semua","All","全部"],
+ "Let's Work Together":["Mari Bekerja Sama","Let's Work Together","让我们合作"],
+ "Start Your ":["Mulai ","Start Your ","开始您的"],
+ "Project":["Proyek","Project","项目"],
+ "Fill in the information below to submit your order request.":["Isi informasi di bawah untuk mengajukan pesanan.","Fill in the information below to submit your order request.","请填写以下信息以提交订单。"],
+ "Customer Name *":["Nama Pelanggan *","Customer Name *","客户姓名 *"],
+ "Masukkan nama Anda":["Masukkan nama Anda","Enter your name","请输入您的姓名"],
+ "WhatsApp Number *":["Nomor WhatsApp *","WhatsApp Number *","WhatsApp 号码 *"],
+ "Contoh: 628123456789":["Contoh: 628123456789","Example: 628123456789","例如：628123456789"],
+ "Select Services * (You may select multiple)":["Pilih Layanan * (Boleh memilih lebih dari satu)","Select Services * (You may select multiple)","选择服务 *（可多选）"],
+ "Order Details *":["Detail Pesanan *","Order Details *","订单详情 *"],
+ "Jelaskan kebutuhan, konsep, spesifikasi atau hal yang perlu kami ketahui.":["Jelaskan kebutuhan, konsep, spesifikasi atau hal yang perlu kami ketahui.","Describe your needs, concept, specifications or anything we should know.","请描述您的需求、概念、规格或其他相关信息。"],
+ "Target Date / Deadline (Optional)":["Target Tanggal / Deadline (Opsional)","Target Date / Deadline (Optional)","目标日期 / 截止日期（可选）"],
+ "Reference Link(s) (Optional)":["Link Referensi (Opsional)","Reference Link(s) (Optional)","参考链接（可选）"],
+ "Link Google Drive, referensi desain, video, atau website.":["Link Google Drive, referensi desain, video atau website.","Google Drive links, design references, videos or websites.","Google Drive、设计参考、视频或网站链接。"],
+ "Final pricing and project details will be confirmed by the relevant KREXO team before work begins. Please provide reference links instead of uploading files here.":["Harga akhir dan detail proyek akan dikonfirmasi tim KREXO terkait sebelum pekerjaan dimulai. Harap berikan link referensi, bukan mengunggah file di sini.","Final pricing and project details will be confirmed by the relevant KREXO team before work begins. Please provide reference links instead of uploading files here.","最终价格与项目详情将在工作开始前由相关 KREXO 团队确认。请提供参考链接，而不是在此上传文件。"],
+ "Review Order →":["Periksa Pesanan →","Review Order →","检查订单 →"],
+ "Order Summary":["Ringkasan Pesanan","Order Summary","订单摘要"],
+ "Review Your ":["Periksa ","Review Your ","检查您的"],
+ "Request":["Permintaan","Request","订单"],
+ "Customer":["Pelanggan","Customer","客户"],
+ "WhatsApp":["WhatsApp","WhatsApp","WhatsApp"],
+ "Order Details":["Detail Pesanan","Order Details","订单详情"],
+ "Target Date":["Target Tanggal","Target Date","目标日期"],
+ "References":["Referensi","References","参考资料"],
+ "Not specified":["Belum ditentukan","Not specified","未指定"],
+ "None":["Tidak ada","None","无"],
+ "Review your details before sending. The relevant KREXO admin will contact you to confirm the project.":["Periksa detail Anda sebelum mengirim. Admin KREXO terkait akan menghubungi Anda untuk mengonfirmasi proyek.","Review your details before sending. The relevant KREXO admin will contact you to confirm the project.","发送前请检查您的信息。相关 KREXO 管理员将联系您确认项目。"],
+ "← Edit Order":["← Edit Pesanan","← Edit Order","← 修改订单"],
+ "Confirm & Send to WhatsApp ↗":["Konfirmasi & Kirim ke WhatsApp ↗","Confirm & Send to WhatsApp ↗","确认并发送至 WhatsApp ↗"],
+ "The People Behind KREXO":["Tim di Balik KREXO","The People Behind KREXO","KREXO 团队"],
+ "Meet Our ":["Kenali ","Meet Our ","认识我们的"],
+ "Crew.":["Tim.","Crew.","团队。"],
+ "The creative minds behind every KREXO project.":["Para kreator di balik setiap proyek KREXO.","The creative minds behind every KREXO project.","每个 KREXO 项目背后的创意团队。"],
+ "Company Profile":["Profil Perusahaan","Company Profile","公司简介"],
+ "About ":["Tentang ","About ","关于"],
+ "Master Blueprint & Company Profile — Version 1.0 / 2026":["Master Blueprint & Profil Perusahaan — Versi 1.0 / 2026","Master Blueprint & Company Profile — Version 1.0 / 2026","企业蓝图与公司简介 — 版本 1.0 / 2026"],
+ "Preview":["Pratinjau","Preview","预览"],
+ "Close ✕":["Tutup ✕","Close ✕","关闭 ✕"],
+ "Nama wajib diisi.":["Nama wajib diisi.","Name is required.","请输入姓名。"],
+ "Nomor WhatsApp wajib diisi.":["Nomor WhatsApp wajib diisi.","WhatsApp number is required.","请输入 WhatsApp 号码。"],
+ "Detail pesanan wajib diisi.":["Detail pesanan wajib diisi.","Order details are required.","请输入订单详情。"],
+ "Format nomor WhatsApp tidak valid.":["Format nomor WhatsApp tidak valid.","Invalid WhatsApp number format.","WhatsApp 号码格式无效。"],
+ "Pilih minimal satu layanan.":["Pilih minimal satu layanan.","Select at least one service.","请至少选择一项服务。"],
+ "Digital Creative · Engineering · Business":["Kreativitas Digital · Rekayasa · Bisnis","Digital Creative · Engineering · Business","数字创意 · 工程 · 商业"],
 
- let node;
- while(node=walker.nextNode()){
-  if(node.nodeValue.trim()){
-   baselineText.set(node,node.nodeValue);
-  }
- }
-
- document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el=>{
-  baselineAttributes.set(el,{
-   placeholder:el.getAttribute("placeholder"),
-   title:el.getAttribute("title"),
-   aria:el.getAttribute("aria-label")
-  });
- });
-}
-
-captureBaseline();
-
-/* =========================================================
-   TRANSLATION DICTIONARY
-   Exact text-node mapping
-   ========================================================= */
-
-const D={
- en:{
-  "Global Digital Studio":"Global Digital Studio",
-  "Our Expertise":"Our Expertise",
-  "What We ":"What We ",
-  "Create":"Create",
-  "Ideas into ":"Ideas into ",
-  "Visuals.":"Visuals.",
-  "Creativity into Reality.":"Creativity into Reality.",
-  "KREXO transforms ideas into digital experiences through creativity,":"KREXO transforms ideas into digital experiences through creativity,",
-  " technology and innovative solutions.":" technology and innovative solutions.",
-  "Start a Project ↗":"Start a Project ↗",
-  "Explore Catalog":"Explore Catalog",
-  "Our Philosophy":"Our Philosophy",
-  "Kreativitas. Rekayasa.":"Creativity. Engineering.",
-  "Explorasi. Xperience. Originalitas.":"Exploration. Xperience. Originality.",
-  "Discover KREXO":"Discover KREXO",
-  "Our Capabilities":"Our Capabilities",
-  "Our ":"Our ",
-  "Services":"Services",
-  "Digital solutions built around ideas, creativity and technology.":"Digital solutions built around ideas, creativity and technology.",
-  "Everyday Programs":"Everyday Programs",
-  "Business Programs":"Business Programs",
-  "Cyber Security":"Cyber Security",
-  "Meme Editing":"Meme Editing",
-  "VFX Editing":"VFX Editing",
-  "Infographic":"Infographic",
-  "Poster Design":"Poster Design",
-  "PPT Design":"PPT Design",
-  "Program and software solutions for everyday needs.":"Program and software solutions for everyday needs.",
-  "Software solutions designed for business workflows.":"Software solutions designed for business workflows.",
-  "Authorized security assessment and defensive security work.":"Authorized security assessment and defensive security work.",
-  "Creative, entertaining and meme-style video editing.":"Creative, entertaining and meme-style video editing.",
-  "Visual effects, compositing and advanced video editing.":"Visual effects, compositing and advanced video editing.",
-  "Information presented through clear visual communication.":"Information presented through clear visual communication.",
-  "Posters for events, promotions and visual communication.":"Posters for events, promotions and visual communication.",
-  "Presentation design with visual clarity and structure.":"Presentation design with visual clarity and structure.",
-  "Order":"Order",
-  "Portfolio & Pricing":"Portfolio & Pricing",
-  "Service ":"Service ",
-  "Catalog":"Catalog",
-  "Explore our services, preview media and start your project.":"Explore our services, preview media and start your project.",
-  "All":"All",
-  "Let's Work Together":"Let's Work Together",
-  "Start Your ":"Start Your ",
-  "Project":"Project",
-  "Fill in the information below to submit your order request.":"Fill in the information below to submit your order request.",
-  "Customer Name *":"Customer Name *",
-  "Masukkan nama Anda":"Enter your name",
-  "WhatsApp Number *":"WhatsApp Number *",
-  "Contoh: 628123456789":"Example: 628123456789",
-  "Select Services * (You may select multiple)":"Select Services * (You may select multiple)",
-  "Order Details *":"Order Details *",
-  "Jelaskan kebutuhan, konsep, spesifikasi atau hal yang perlu kami ketahui.":"Describe your needs, concept, specifications or anything we should know.",
-  "Target Date / Deadline (Optional)":"Target Date / Deadline (Optional)",
-  "Reference Link(s) (Optional)":"Reference Link(s) (Optional)",
-  "Link Google Drive, referensi desain, video, atau website.":"Google Drive links, design references, videos or websites.",
-  "Final pricing and project details will be confirmed by the relevant KREXO team before work begins. Please provide reference links instead of uploading files here.":"Final pricing and project details will be confirmed by the relevant KREXO team before work begins. Please provide reference links instead of uploading files here.",
-  "Review Order →":"Review Order →",
-  "Order Summary":"Order Summary",
-  "Review Your ":"Review Your ",
-  "Request":"Request",
-  "Customer":"Customer",
-  "Services":"Services",
-  "Order Details":"Order Details",
-  "Target Date":"Target Date",
-  "References":"References",
-  "Not specified":"Not specified",
-  "None":"None",
-  "Review your details before sending. The relevant KREXO admin will contact you to confirm the project.":"Review your details before sending. The relevant KREXO admin will contact you to confirm the project.",
-  "← Edit Order":"← Edit Order",
-  "Confirm & Send to WhatsApp ↗":"Confirm & Send to WhatsApp ↗",
-  "The People Behind KREXO":"The People Behind KREXO",
-  "Meet Our ":"Meet Our ",
-  "Crew.":"Crew.",
-  "The creative minds behind every KREXO project.":"The creative minds behind every KREXO project.",
-  "Company Profile":"Company Profile",
-  "About ":"About ",
-  "Master Blueprint & Company Profile — Version 1.0 / 2026":"Master Blueprint & Company Profile — Version 1.0 / 2026",
-  "Preview":"Preview",
-  "Close ✕":"Close ✕",
-  "Nama wajib diisi.":"Name is required.",
-  "Nomor WhatsApp wajib diisi.":"WhatsApp number is required.",
-  "Detail pesanan wajib diisi.":"Order details are required.",
-  "Format nomor WhatsApp tidak valid.":"Invalid WhatsApp number format.",
-  "Pilih minimal satu layanan.":"Select at least one service.",
-  "Digital Creative · Engineering · Business":"Digital Creative · Engineering · Business",
-
-  /* About Us */
-  "Our Vision":"Our Vision",
-  "Our Mission":"Our Mission",
-  "Our Divisions":"Our Divisions",
-  "Business Model":"Business Model",
-  "Organizational Structure":"Organizational Structure",
-  "Working Principles":"Working Principles",
-  "International Communication":"International Communication",
-  "Future Development":"Future Development",
-
-  /* Original About text */
-  "Global Digital Studio":"Global Digital Studio",
-  "Digital Creative, Engineering & Business":"Digital Creative, Engineering & Business",
-  "Indonesian, English, Chinese":"Indonesian, English, Chinese",
-  "Kreativitas":"Creativity",
-  "Rekayasa":"Engineering",
-  "Explorasi":"Exploration",
-  "Xperience":"Xperience",
-  "Originalitas":"Originality",
-
-  "To become a globally recognized digital studio that develops creative solutions, advanced technology, and innovative digital products.":"To become a globally recognized digital studio that develops creative solutions, advanced technology, and innovative digital products.",
-  "Deliver high-quality digital services.":"Deliver high-quality digital services.",
-  "Develop innovative software and technology.":"Develop innovative software and technology.",
-  "Explore cybersecurity and responsible technological research.":"Explore cybersecurity and responsible technological research.",
-  "Create original visual and digital experiences.":"Create original visual and digital experiences.",
-  "Build sustainable business opportunities.":"Build sustainable business opportunities.",
-  "Establish international collaborations.":"Establish international collaborations.",
-  "Programming, Engineering & Cybersecurity":"Programming, Engineering & Cybersecurity",
-  "Design, Visual Communication & Digital Media":"Design, Visual Communication & Digital Media",
-  "Marketing, Management & Business Development":"Marketing, Management & Business Development",
-  "Software Engineering":"Software Engineering",
-  "Web Development":"Web Development",
-  "Application Development":"Application Development",
-  "Game Development":"Game Development",
-  "Cybersecurity Research":"Cybersecurity Research",
-  "Ethical Hacking":"Ethical Hacking",
-  "Penetration Testing with authorization":"Penetration Testing with authorization",
-  "Artificial Intelligence":"Artificial Intelligence",
-  "Blockchain Development":"Blockchain Development",
-  "Graphic Design":"Graphic Design",
-  "Visual Identity & Branding":"Visual Identity & Branding",
-  "UI/UX Design":"UI/UX Design",
-  "Digital Photography":"Digital Photography",
-  "Videography":"Videography",
-  "Video Editing":"Video Editing",
-  "Motion Graphics":"Motion Graphics",
-  "Digital Illustration":"Digital Illustration",
-  "3D Design":"3D Design",
-  "Digital Marketing":"Digital Marketing",
-  "Social Media Management":"Social Media Management",
-  "Search Engine Optimization":"Search Engine Optimization",
-  "Market Research":"Market Research",
-  "Advertising":"Advertising",
-  "Business Strategy":"Business Strategy",
-  "Client Relations":"Client Relations",
-  "Business Development":"Business Development",
-  "Product Strategy":"Product Strategy",
-  "Service-Based Business":"Service-Based Business",
-  "Product-Based Business":"Product-Based Business",
-  "Digital services for individual clients.":"Digital services for individual clients.",
-  "Business and organizational projects.":"Business and organizational projects.",
-  "Website and software development.":"Website and software development.",
-  "Design and marketing services.":"Design and marketing services.",
-  "Authorized cybersecurity assessments.":"Authorized cybersecurity assessments.",
-  "Proprietary software.":"Proprietary software.",
-  "Digital applications.":"Digital applications.",
-  "Games and interactive products.":"Games and interactive products.",
-  "Blockchain experiments.":"Blockchain experiments.",
-  "Artificial intelligence projects.":"Artificial intelligence projects.",
-  "Future KREXO digital products.":"Future KREXO digital products.",
-  "Executive Management":"Executive Management",
-  "Founder":"Founder",
-  "CEO":"CEO",
-  "Head of Technology":"Head of Technology",
-  "Software Development Team":"Software Development Team",
-  "Cybersecurity Team":"Cybersecurity Team",
-  "Research & Development Team":"Research & Development Team",
-  "Head of Creative":"Head of Creative",
-  "Graphic Design Team":"Graphic Design Team",
-  "Photography & Videography Team":"Photography & Videography Team",
-  "UI/UX & Multimedia Team":"UI/UX & Multimedia Team",
-  "Head of Business":"Head of Business",
-  "Marketing Team":"Marketing Team",
-  "Business Development Team":"Business Development Team",
-  "Client Relations Team":"Client Relations Team",
-  "Positions and personnel will be assigned according to team agreements and actual capabilities.":"Positions and personnel will be assigned according to team agreements and actual capabilities.",
-  "Every member has a primary division.":"Every member has a primary division.",
-  "Members may collaborate across divisions.":"Members may collaborate across divisions.",
-  "Projects have assigned responsibilities.":"Projects have assigned responsibilities.",
-  "Quality and professionalism are prioritized.":"Quality and professionalism are prioritized.",
-  "Client information must be protected.":"Client information must be protected.",
-  "Security testing requires authorization.":"Security testing requires authorization.",
-  "Important decisions are documented.":"Important decisions are documented.",
-  "Every member contributes to the development of KREXO.":"Every member contributes to the development of KREXO.",
-  "Bahasa Indonesia":"Indonesian",
-  "Indonesian market.":"Indonesian market.",
-  "International communication.":"International communication.",
-  "Chinese-speaking market.":"Chinese-speaking market.",
-  "All official translations should preserve the same meaning and brand identity.":"All official translations should preserve the same meaning and brand identity.",
-  "These are future development opportunities, not claims of existing products or services.":"These are future development opportunities, not claims of existing products or services.",
-  "KREXO aims to transform ideas into meaningful digital experiences and technological solutions.":"KREXO aims to transform ideas into meaningful digital experiences and technological solutions."
- },
-
- zh:{
-  "Global Digital Studio":"全球数字工作室",
-  "Our Expertise":"我们的专业领域",
-  "What We ":"我们",
-  "Create":"创造",
-  "Ideas into ":"将创意转化为",
-  "Visuals.":"视觉。",
-  "Creativity into Reality.":"将创造力变为现实。",
-  "KREXO transforms ideas into digital experiences through creativity,":"KREXO 通过创意将想法转化为数字体验，",
-  " technology and innovative solutions.":"结合技术与创新解决方案。",
-  "Start a Project ↗":"开始项目 ↗",
-  "Explore Catalog":"探索目录",
-  "Our Philosophy":"我们的理念",
-  "Kreativitas. Rekayasa.":"创意。工程。",
-  "Explorasi. Xperience. Originalitas.":"探索。体验。原创。",
-  "Discover KREXO":"了解 KREXO",
-  "Our Capabilities":"我们的能力",
-  "Our ":"我们的",
-  "Services":"服务",
-  "Digital solutions built around ideas, creativity and technology.":"围绕创意、想法与技术打造的数字解决方案。",
-  "Everyday Programs":"日常程序",
-  "Business Programs":"商业程序",
-  "Cyber Security":"网络安全",
-  "Meme Editing":"梗视频剪辑",
-  "VFX Editing":"视觉特效剪辑",
-  "Infographic":"信息图表",
-  "Poster Design":"海报设计",
-  "PPT Design":"演示文稿设计",
-  "Program and software solutions for everyday needs.":"日常需求的软件解决方案。",
-  "Software solutions designed for business workflows.":"为商业工作流程设计的软件解决方案。",
-  "Authorized security assessment and defensive security work.":"经授权的安全评估与防御安全工作。",
-  "Creative, entertaining and meme-style video editing.":"创意、娱乐及梗风格视频剪辑。",
-  "Visual effects, compositing and advanced video editing.":"视觉特效、合成与高级视频剪辑。",
-  "Information presented through clear visual communication.":"通过清晰的视觉方式呈现信息。",
-  "Posters for events, promotions and visual communication.":"活动、宣传及视觉传达海报。",
-  "Presentation design with visual clarity and structure.":"具有清晰视觉与结构的演示文稿设计。",
-  "Order":"下单",
-  "Portfolio & Pricing":"作品与价格",
-  "Service ":"服务",
-  "Catalog":"目录",
-  "Explore our services, preview media and start your project.":"浏览服务、预览作品并开始项目。",
-  "All":"全部",
-  "Let's Work Together":"让我们合作",
-  "Start Your ":"开始您的",
-  "Project":"项目",
-  "Fill in the information below to submit your order request.":"请填写以下信息以提交订单。",
-  "Customer Name *":"客户姓名 *",
-  "Masukkan nama Anda":"请输入您的姓名",
-  "WhatsApp Number *":"WhatsApp 号码 *",
-  "Contoh: 628123456789":"例如：628123456789",
-  "Select Services * (You may select multiple)":"选择服务 *（可多选）",
-  "Order Details *":"订单详情 *",
-  "Jelaskan kebutuhan, konsep, spesifikasi atau hal yang perlu kami ketahui.":"请描述您的需求、概念、规格或其他相关信息。",
-  "Target Date / Deadline (Optional)":"目标日期 / 截止日期（可选）",
-  "Reference Link(s) (Optional)":"参考链接（可选）",
-  "Link Google Drive, referensi desain, video, atau website.":"Google Drive、设计参考、视频或网站链接。",
-  "Final pricing and project details will be confirmed by the relevant KREXO team before work begins. Please provide reference links instead of uploading files here.":"最终价格与项目详情将在工作开始前由相关 KREXO 团队确认。请提供参考链接，而不是在此上传文件。",
-  "Review Order →":"检查订单 →",
-  "Order Summary":"订单摘要",
-  "Review Your ":"检查您的",
-  "Request":"订单",
-  "Customer":"客户",
-  "Services":"服务",
-  "Order Details":"订单详情",
-  "Target Date":"目标日期",
-  "References":"参考资料",
-  "Not specified":"未指定",
-  "None":"无",
-  "Review your details before sending. The relevant KREXO admin will contact you to confirm the project.":"发送前请检查您的信息。相关 KREXO 管理员将联系您确认项目。",
-  "← Edit Order":"← 修改订单",
-  "Confirm & Send to WhatsApp ↗":"确认并发送至 WhatsApp ↗",
-  "The People Behind KREXO":"KREXO 团队",
-  "Meet Our ":"认识我们的",
-  "Crew.":"团队。",
-  "The creative minds behind every KREXO project.":"每个 KREXO 项目背后的创意团队。",
-  "Company Profile":"公司简介",
-  "About ":"关于",
-  "Master Blueprint & Company Profile — Version 1.0 / 2026":"企业蓝图与公司简介 — 版本 1.0 / 2026",
-  "Preview":"预览",
-  "Close ✕":"关闭 ✕",
-  "Nama wajib diisi.":"请输入姓名。",
-  "Nomor WhatsApp wajib diisi.":"请输入 WhatsApp 号码。",
-  "Detail pesanan wajib diisi.":"请输入订单详情。",
-  "Format nomor WhatsApp tidak valid.":"WhatsApp 号码格式无效。",
-  "Pilih minimal satu layanan.":"请至少选择一项服务。",
-  "Digital Creative · Engineering · Business":"数字创意 · 工程 · 商业",
-
-  "Our Vision":"我们的愿景",
-  "Our Mission":"我们的使命",
-  "Our Divisions":"我们的部门",
-  "Business Model":"商业模式",
-  "Organizational Structure":"组织结构",
-  "Working Principles":"工作原则",
-  "International Communication":"国际交流",
-  "Future Development":"未来发展",
-
-  "Organization Type:":"组织类型：",
-  "Core Identity:":"核心定位：",
-  "Working Languages:":"工作语言：",
-  "Proposed Tagline:":"品牌口号：",
-  "Global Digital Studio":"全球数字工作室",
-  "Digital Creative, Engineering & Business":"数字创意、工程与商业",
-  "Indonesian, English, Chinese":"印度尼西亚语、英语、中文",
-  "Kreativitas":"创意",
-  "Rekayasa":"工程",
-  "Explorasi":"探索",
-  "Xperience":"体验",
-  "Originalitas":"原创",
-
-  "To become a globally recognized digital studio that develops creative solutions, advanced technology, and innovative digital products.":"成为一家全球知名的数字工作室，开发创意解决方案、先进技术与创新数字产品。",
-  "Deliver high-quality digital services.":"提供高质量数字服务。",
-  "Develop innovative software and technology.":"开发创新软件与技术。",
-  "Explore cybersecurity and responsible technological research.":"探索网络安全与负责任的技术研究。",
-  "Create original visual and digital experiences.":"创造原创视觉与数字体验。",
-  "Build sustainable business opportunities.":"建立可持续的商业机会。",
-  "Establish international collaborations.":"建立国际合作。",
-  "Programming, Engineering & Cybersecurity":"编程、工程与网络安全",
-  "Design, Visual Communication & Digital Media":"设计、视觉传达与数字媒体",
-  "Marketing, Management & Business Development":"营销、管理与业务发展",
-  "Software Engineering":"软件工程",
-  "Web Development":"网页开发",
-  "Application Development":"应用开发",
-  "Game Development":"游戏开发",
-  "Cybersecurity Research":"网络安全研究",
-  "Ethical Hacking":"道德黑客",
-  "Penetration Testing with authorization":"授权渗透测试",
-  "Artificial Intelligence":"人工智能",
-  "Blockchain Development":"区块链开发",
-  "Graphic Design":"平面设计",
-  "Visual Identity & Branding":"视觉识别与品牌",
-  "UI/UX Design":"UI/UX 设计",
-  "Digital Photography":"数字摄影",
-  "Videography":"摄像",
-  "Video Editing":"视频剪辑",
-  "Motion Graphics":"动态图形",
-  "Digital Illustration":"数字插画",
-  "3D Design":"3D 设计",
-  "Digital Marketing":"数字营销",
-  "Social Media Management":"社交媒体管理",
-  "Search Engine Optimization":"搜索引擎优化",
-  "Market Research":"市场研究",
-  "Advertising":"广告",
-  "Business Strategy":"商业策略",
-  "Client Relations":"客户关系",
-  "Business Development":"业务发展",
-  "Product Strategy":"产品策略",
-  "Service-Based Business":"服务型业务",
-  "Product-Based Business":"产品型业务",
-  "Digital services for individual clients.":"面向个人客户的数字服务。",
-  "Business and organizational projects.":"商业与组织项目。",
-  "Website and software development.":"网站与软件开发。",
-  "Design and marketing services.":"设计与营销服务。",
-  "Authorized cybersecurity assessments.":"经授权的网络安全评估。",
-  "Proprietary software.":"自有软件。",
-  "Digital applications.":"数字应用。",
-  "Games and interactive products.":"游戏与互动产品。",
-  "Blockchain experiments.":"区块链实验。",
-  "Artificial intelligence projects.":"人工智能项目。",
-  "Future KREXO digital products.":"未来 KREXO 数字产品。",
-  "Executive Management":"执行管理",
-  "Founder":"创始人",
-  "CEO":"首席执行官",
-  "Head of Technology":"技术负责人",
-  "Software Development Team":"软件开发团队",
-  "Cybersecurity Team":"网络安全团队",
-  "Research & Development Team":"研发团队",
-  "Head of Creative":"创意负责人",
-  "Graphic Design Team":"平面设计团队",
-  "Photography & Videography Team":"摄影与摄像团队",
-  "UI/UX & Multimedia Team":"UI/UX 与多媒体团队",
-  "Head of Business":"商务负责人",
-  "Marketing Team":"营销团队",
-  "Business Development Team":"业务发展团队",
-  "Client Relations Team":"客户关系团队",
-  "Positions and personnel will be assigned according to team agreements and actual capabilities.":"职位与人员将根据团队协议及实际能力安排。",
-  "Every member has a primary division.":"每位成员都有主要部门。",
-  "Members may collaborate across divisions.":"成员可以跨部门合作。",
-  "Projects have assigned responsibilities.":"项目具有明确的职责分配。",
-  "Quality and professionalism are prioritized.":"优先保证质量与专业性。",
-  "Client information must be protected.":"必须保护客户信息。",
-  "Security testing requires authorization.":"安全测试必须获得授权。",
-  "Important decisions are documented.":"重要决策需要记录。",
-  "Every member contributes to the development of KREXO.":"每位成员都为 KREXO 的发展做出贡献。",
-  "Bahasa Indonesia":"印度尼西亚语",
-  "Indonesian market.":"印度尼西亚市场。",
-  "International communication.":"国际交流。",
-  "Chinese-speaking market.":"中文市场。",
-  "All official translations should preserve the same meaning and brand identity.":"所有官方翻译应保持相同含义与品牌形象。",
-  "These are future development opportunities, not claims of existing products or services.":"这些是未来发展机会，并不代表现有产品或服务。",
-  "KREXO aims to transform ideas into meaningful digital experiences and technological solutions.":"KREXO 致力于将创意转化为有意义的数字体验与技术解决方案。"
- }
+ /* ABOUT */
+ "Our Vision":["Visi Kami","Our Vision","我们的愿景"],
+ "Our Mission":["Misi Kami","Our Mission","我们的使命"],
+ "Our Divisions":["Divisi Kami","Our Divisions","我们的部门"],
+ "Business Model":["Model Bisnis","Business Model","商业模式"],
+ "Organizational Structure":["Struktur Organisasi","Organizational Structure","组织结构"],
+ "Working Principles":["Prinsip Kerja","Working Principles","工作原则"],
+ "International Communication":["Komunikasi Internasional","International Communication","国际交流"],
+ "Future Development":["Pengembangan Masa Depan","Future Development","未来发展"],
+ "Organization Type:":["Jenis Organisasi:","Organization Type:","组织类型："],
+ "Core Identity:":["Identitas Inti:","Core Identity:","核心定位："],
+ "Working Languages:":["Bahasa Kerja:","Working Languages:","工作语言："],
+ "Proposed Tagline:":["Tagline:","Proposed Tagline:","品牌口号："],
+ "Global Digital Studio":["Studio Digital Global","Global Digital Studio","全球数字工作室"],
+ "Digital Creative, Engineering & Business":["Kreativitas Digital, Rekayasa & Bisnis","Digital Creative, Engineering & Business","数字创意、工程与商业"],
+ "Indonesian, English, Chinese":["Indonesia, Inggris, Mandarin","Indonesian, English, Chinese","印度尼西亚语、英语、中文"],
+ "Kreativitas":["Kreativitas","Creativity","创意"],
+ "Rekayasa":["Rekayasa","Engineering","工程"],
+ "Explorasi":["Eksplorasi","Exploration","探索"],
+ "Xperience":["Xperience","Xperience","体验"],
+ "Originalitas":["Originalitas","Originality","原创"],
+ "To become a globally recognized digital studio that develops creative solutions, advanced technology, and innovative digital products.":["Menjadi studio digital yang diakui secara global, mengembangkan solusi kreatif, teknologi maju dan produk digital inovatif.","To become a globally recognized digital studio that develops creative solutions, advanced technology, and innovative digital products.","成为一家全球知名的数字工作室，开发创意解决方案、先进技术与创新数字产品。"],
+ "Deliver high-quality digital services.":["Memberikan layanan digital berkualitas tinggi.","Deliver high-quality digital services.","提供高质量数字服务。"],
+ "Develop innovative software and technology.":["Mengembangkan perangkat lunak dan teknologi inovatif.","Develop innovative software and technology.","开发创新软件与技术。"],
+ "Explore cybersecurity and responsible technological research.":["Mengembangkan riset cybersecurity dan teknologi secara bertanggung jawab.","Explore cybersecurity and responsible technological research.","探索网络安全与负责任的技术研究。"],
+ "Create original visual and digital experiences.":["Menciptakan pengalaman visual dan digital yang orisinal.","Create original visual and digital experiences.","创造原创视觉与数字体验。"],
+ "Build sustainable business opportunities.":["Membangun peluang bisnis berkelanjutan.","Build sustainable business opportunities.","建立可持续的商业机会。"],
+ "Establish international collaborations.":["Membangun kolaborasi internasional.","Establish international collaborations.","建立国际合作。"],
+ "Programming, Engineering & Cybersecurity":["Pemrograman, Rekayasa & Cybersecurity","Programming, Engineering & Cybersecurity","编程、工程与网络安全"],
+ "Design, Visual Communication & Digital Media":["Desain, Komunikasi Visual & Media Digital","Design, Visual Communication & Digital Media","设计、视觉传达与数字媒体"],
+ "Marketing, Management & Business Development":["Pemasaran, Manajemen & Pengembangan Bisnis","Marketing, Management & Business Development","营销、管理与业务发展"],
+ "Software Engineering":["Rekayasa Perangkat Lunak","Software Engineering","软件工程"],
+ "Web Development":["Pengembangan Web","Web Development","网页开发"],
+ "Application Development":["Pengembangan Aplikasi","Application Development","应用开发"],
+ "Game Development":["Pengembangan Game","Game Development","游戏开发"],
+ "Cybersecurity Research":["Riset Cybersecurity","Cybersecurity Research","网络安全研究"],
+ "Ethical Hacking":["Ethical Hacking","Ethical Hacking","道德黑客"],
+ "Penetration Testing with authorization":["Penetration Testing dengan izin","Penetration Testing with authorization","授权渗透测试"],
+ "Artificial Intelligence":["Kecerdasan Buatan","Artificial Intelligence","人工智能"],
+ "Blockchain Development":["Pengembangan Blockchain","Blockchain Development","区块链开发"],
+ "Graphic Design":["Desain Grafis","Graphic Design","平面设计"],
+ "Visual Identity & Branding":["Identitas Visual & Branding","Visual Identity & Branding","视觉识别与品牌"],
+ "UI/UX Design":["Desain UI/UX","UI/UX Design","UI/UX 设计"],
+ "Digital Photography":["Fotografi Digital","Digital Photography","数字摄影"],
+ "Videography":["Videografi","Videography","摄像"],
+ "Video Editing":["Editing Video","Video Editing","视频剪辑"],
+ "Motion Graphics":["Motion Graphics","Motion Graphics","动态图形"],
+ "Digital Illustration":["Ilustrasi Digital","Digital Illustration","数字插画"],
+ "3D Design":["Desain 3D","3D Design","3D 设计"],
+ "Digital Marketing":["Pemasaran Digital","Digital Marketing","数字营销"],
+ "Social Media Management":["Manajemen Media Sosial","Social Media Management","社交媒体管理"],
+ "Search Engine Optimization":["Search Engine Optimization","Search Engine Optimization","搜索引擎优化"],
+ "Market Research":["Riset Pasar","Market Research","市场研究"],
+ "Advertising":["Periklanan","Advertising","广告"],
+ "Business Strategy":["Strategi Bisnis","Business Strategy","商业策略"],
+ "Client Relations":["Hubungan Klien","Client Relations","客户关系"],
+ "Business Development":["Pengembangan Bisnis","Business Development","业务发展"],
+ "Product Strategy":["Strategi Produk","Product Strategy","产品策略"],
+ "Service-Based Business":["Bisnis Berbasis Layanan","Service-Based Business","服务型业务"],
+ "Product-Based Business":["Bisnis Berbasis Produk","Product-Based Business","产品型业务"],
+ "Digital services for individual clients.":["Layanan digital untuk klien individu.","Digital services for individual clients.","面向个人客户的数字服务。"],
+ "Business and organizational projects.":["Proyek bisnis dan organisasi.","Business and organizational projects.","商业与组织项目。"],
+ "Website and software development.":["Pengembangan website dan perangkat lunak.","Website and software development.","网站与软件开发。"],
+ "Design and marketing services.":["Layanan desain dan pemasaran.","Design and marketing services.","设计与营销服务。"],
+ "Authorized cybersecurity assessments.":["Penilaian cybersecurity berizin.","Authorized cybersecurity assessments.","经授权的网络安全评估。"],
+ "Proprietary software.":["Perangkat lunak milik sendiri.","Proprietary software.","自有软件。"],
+ "Digital applications.":["Aplikasi digital.","Digital applications.","数字应用。"],
+ "Games and interactive products.":["Game dan produk interaktif.","Games and interactive products.","游戏与互动产品。"],
+ "Blockchain experiments.":["Eksperimen blockchain.","Blockchain experiments.","区块链实验。"],
+ "Artificial intelligence projects.":["Proyek kecerdasan buatan.","Artificial intelligence projects.","人工智能项目。"],
+ "Future KREXO digital products.":["Produk digital KREXO di masa depan.","Future KREXO digital products.","未来 KREXO 数字产品。"],
+ "Executive Management":["Manajemen Eksekutif","Executive Management","执行管理"],
+ "Founder":["Founder","Founder","创始人"],
+ "CEO":["CEO","CEO","首席执行官"],
+ "Head of Technology":["Head of Technology","Head of Technology","技术负责人"],
+ "Software Development Team":["Tim Pengembangan Perangkat Lunak","Software Development Team","软件开发团队"],
+ "Cybersecurity Team":["Tim Cybersecurity","Cybersecurity Team","网络安全团队"],
+ "Research & Development Team":["Tim Riset & Pengembangan","Research & Development Team","研发团队"],
+ "Head of Creative":["Head of Creative","Head of Creative","创意负责人"],
+ "Graphic Design Team":["Tim Desain Grafis","Graphic Design Team","平面设计团队"],
+ "Photography & Videography Team":["Tim Fotografi & Videografi","Photography & Videography Team","摄影与摄像团队"],
+ "UI/UX & Multimedia Team":["Tim UI/UX & Multimedia","UI/UX & Multimedia Team","UI/UX 与多媒体团队"],
+ "Head of Business":["Head of Business","Head of Business","商务负责人"],
+ "Marketing Team":["Tim Marketing","Marketing Team","营销团队"],
+ "Business Development Team":["Tim Business Development","Business Development Team","业务发展团队"],
+ "Client Relations Team":["Tim Client Relations","Client Relations Team","客户关系团队"],
+ "Positions and personnel will be assigned according to team agreements and actual capabilities.":["Posisi dan personel ditentukan berdasarkan kesepakatan tim dan kemampuan nyata.","Positions and personnel will be assigned according to team agreements and actual capabilities.","职位与人员将根据团队协议及实际能力安排。"],
+ "Every member has a primary division.":["Setiap anggota memiliki divisi utama.","Every member has a primary division.","每位成员都有主要部门。"],
+ "Members may collaborate across divisions.":["Anggota dapat bekerja sama lintas divisi.","Members may collaborate across divisions.","成员可以跨部门合作。"],
+ "Projects have assigned responsibilities.":["Setiap proyek memiliki tanggung jawab yang ditetapkan.","Projects have assigned responsibilities.","项目具有明确的职责分配。"],
+ "Quality and professionalism are prioritized.":["Kualitas dan profesionalisme diprioritaskan.","Quality and professionalism are prioritized.","优先保证质量与专业性。"],
+ "Client information must be protected.":["Informasi klien harus dilindungi.","Client information must be protected.","必须保护客户信息。"],
+ "Security testing requires authorization.":["Pengujian keamanan memerlukan izin.","Security testing requires authorization.","安全测试必须获得授权。"],
+ "Important decisions are documented.":["Keputusan penting didokumentasikan.","Important decisions are documented.","重要决策需要记录。"],
+ "Every member contributes to the development of KREXO.":["Setiap anggota berkontribusi pada perkembangan KREXO.","Every member contributes to the development of KREXO.","每位成员都为 KREXO 的发展做出贡献。"],
+ "Bahasa Indonesia":["Bahasa Indonesia","Indonesian","印度尼西亚语"],
+ "Indonesian market.":["Pasar Indonesia.","Indonesian market.","印度尼西亚市场。"],
+ "International communication.":["Komunikasi internasional.","International communication.","国际交流。"],
+ "Chinese-speaking market.":["Pasar berbahasa Mandarin.","Chinese-speaking market.","中文市场。"],
+ "All official translations should preserve the same meaning and brand identity.":["Semua terjemahan resmi harus mempertahankan makna dan identitas merek.","All official translations should preserve the same meaning and brand identity.","所有官方翻译应保持相同含义与品牌形象。"],
+ "These are future development opportunities, not claims of existing products or services.":["Ini adalah peluang pengembangan masa depan, bukan klaim produk atau layanan yang sudah tersedia.","These are future development opportunities, not claims of existing products or services.","这些是未来发展机会，并不代表现有产品或服务。"],
+ "KREXO aims to transform ideas into meaningful digital experiences and technological solutions.":["KREXO bertujuan mengubah ide menjadi pengalaman digital dan solusi teknologi yang bermakna.","KREXO aims to transform ideas into meaningful digital experiences and technological solutions.","KREXO 致力于将创意转化为有意义的数字体验与技术解决方案。"]
 };
 
 /* =========================================================
-   UTILITIES
+   DATA TRANSLATIONS
    ========================================================= */
-
-function escapeHTML(value){
- return String(value)
-  .replace(/&/g,"&amp;")
-  .replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;")
-  .replace(/"/g,"&quot;")
-  .replace(/'/g,"&#39;");
-}
-
-function categoryName(cat){
- const names={
-  id:{graphic:"Graphic Design",video:"Video Editing",programming:"Programming"},
-  en:{graphic:"Graphic Design",video:"Video Editing",programming:"Programming"},
-  zh:{graphic:"平面设计",video:"视频剪辑",programming:"编程"}
- };
- return names[currentLanguage][cat]||cat;
-}
 
 const titles={
  id:{
@@ -1217,9 +1006,9 @@ const descriptions={
   poster:"Desain poster acara, promosi dan komunikasi visual.",
   ppt:"Desain presentasi dengan tata letak visual modern.",
   meme:"Editing video meme dan hiburan.",
-  vfx:"Visual effects, compositing dan editing sinematik.",
-  daily:"Solusi software untuk kebutuhan sehari-hari.",
-  business:"Solusi software untuk alur kerja bisnis.",
+  vfx:"Efek visual, compositing dan editing sinematik.",
+  daily:"Solusi perangkat lunak untuk kebutuhan sehari-hari.",
+  business:"Solusi perangkat lunak untuk alur kerja bisnis.",
   security:"Pekerjaan keamanan defensif dan penilaian berizin."
  },
  en:{
@@ -1244,83 +1033,347 @@ const descriptions={
  }
 };
 
+const categoryLabels={
+ id:{graphic:"Desain Grafis",video:"Editing Video",programming:"Pemrograman"},
+ en:{graphic:"Graphic Design",video:"Video Editing",programming:"Programming"},
+ zh:{graphic:"平面设计",video:"视频剪辑",programming:"编程"}
+};
+
+const crewData={
+ id:[
+  {initials:"YT",name:"Yuvaka T.",role:"Founder & Head of Creative",description:"Mengembangkan konsep dan ide kreatif KREXO.",skills:"Design • Concept • Editing • Strategy"},
+  {initials:"LL",name:"Leonel L.",role:"Head of Technology",description:"Mengembangkan program, AI, dan Cybersecurity KREXO.",skills:"Programming • Concept • CyberSecurity"},
+  {initials:"DLD",name:"Derrick L.D.",role:"Head of Innovation",description:"Mengembangkan program dan inovasi baru.",skills:"Programming • Concept • Editing • Innovation"}
+ ],
+ en:[
+  {initials:"YT",name:"Yuvaka T.",role:"Founder & Head of Creative",description:"Develops KREXO creative concepts and ideas.",skills:"Design • Concept • Editing • Strategy"},
+  {initials:"LL",name:"Leonel L.",role:"Head of Technology",description:"Develops KREXO programming, AI and cybersecurity.",skills:"Programming • Concept • CyberSecurity"},
+  {initials:"DLD",name:"Derrick L.D.",role:"Head of Innovation",description:"Develops programs and new innovations.",skills:"Programming • Concept • Editing • Innovation"}
+ ],
+ zh:[
+  {initials:"YT",name:"Yuvaka T.",role:"创意负责人",description:"开发 KREXO 创意概念与构想。",skills:"设计 • 概念 • 剪辑 • 策略"},
+  {initials:"LL",name:"Leonel L.",role:"技术负责人",description:"开发 KREXO 编程、人工智能与网络安全。",skills:"编程 • 概念 • 网络安全"},
+  {initials:"DLD",name:"Derrick L.D.",role:"创新负责人",description:"开发程序与创新项目。",skills:"编程 • 概念 • 剪辑 • 创新"}
+ ]
+};
+
+const aboutTranslations={
+ id:{
+  "01 — Company Identity":"01 — Identitas Perusahaan",
+  "02 — Vision":"02 — Visi",
+  "03 — Mission":"03 — Misi",
+  "04 — Core Divisions":"04 — Divisi Inti",
+  "05 — Business Model":"05 — Model Bisnis",
+  "06 — Organizational Structure":"06 — Struktur Organisasi",
+  "07 — Working Principles":"07 — Prinsip Kerja",
+  "08 — International Identity":"08 — Identitas Internasional",
+  "09 — Future Development":"09 — Pengembangan Masa Depan",
+  "10 — Core Philosophy":"10 — Filosofi Inti",
+  "Company Profile":"Profil Perusahaan",
+  "About KREXO":"Tentang KREXO",
+  "Our Vision":"Visi Kami",
+  "Our Mission":"Misi Kami",
+  "Our Divisions":"Divisi Kami",
+  "Business Model":"Model Bisnis",
+  "Organizational Structure":"Struktur Organisasi",
+  "Working Principles":"Prinsip Kerja",
+  "International Communication":"Komunikasi Internasional",
+  "Future Development":"Pengembangan Masa Depan",
+  "Technology Division":"Divisi Teknologi",
+  "Creative Division":"Divisi Kreatif",
+  "Business Division":"Divisi Bisnis",
+  "Service-Based Business":"Bisnis Berbasis Layanan",
+  "Product-Based Business":"Bisnis Berbasis Produk",
+  "Executive Management":"Manajemen Eksekutif",
+  "International Communication":"Komunikasi Internasional",
+  "Bahasa Indonesia":"Bahasa Indonesia",
+  "Simplified Chinese":"Bahasa Mandarin Sederhana",
+  "Our Philosophy":"Filosofi Kami",
+  "About KREXO":"Tentang KREXO",
+  "Core Philosophy":"Filosofi Inti",
+  "Company Identity":"Identitas Perusahaan",
+  "Vision":"Visi",
+  "Mission":"Misi",
+  "Core Divisions":"Divisi Inti",
+  "International Identity":"Identitas Internasional",
+  "Technology Division":"Divisi Teknologi",
+  "Creative Division":"Divisi Kreatif",
+  "Business Division":"Divisi Bisnis",
+  "Innovate Without Limits.":"Berinovasi Tanpa Batas."
+ },
+ en:{
+  "01 — Company Identity":"01 — Company Identity",
+  "02 — Vision":"02 — Vision",
+  "03 — Mission":"03 — Mission",
+  "04 — Core Divisions":"04 — Core Divisions",
+  "05 — Business Model":"05 — Business Model",
+  "06 — Organizational Structure":"06 — Organizational Structure",
+  "07 — Working Principles":"07 — Working Principles",
+  "08 — International Identity":"08 — International Identity",
+  "09 — Future Development":"09 — Future Development",
+  "10 — Core Philosophy":"10 — Core Philosophy",
+  "Company Profile":"Company Profile",
+  "About KREXO":"About KREXO",
+  "Our Vision":"Our Vision",
+  "Our Mission":"Our Mission",
+  "Our Divisions":"Our Divisions",
+  "Business Model":"Business Model",
+  "Organizational Structure":"Organizational Structure",
+  "Working Principles":"Working Principles",
+  "International Communication":"International Communication",
+  "Future Development":"Future Development",
+  "Technology Division":"Technology Division",
+  "Creative Division":"Creative Division",
+  "Business Division":"Business Division",
+  "Service-Based Business":"Service-Based Business",
+  "Product-Based Business":"Product-Based Business",
+  "Executive Management":"Executive Management",
+  "Bahasa Indonesia":"Indonesian",
+  "Simplified Chinese":"Simplified Chinese",
+  "Our Philosophy":"Our Philosophy",
+  "About KREXO":"About KREXO",
+  "Core Philosophy":"Core Philosophy",
+  "Company Identity":"Company Identity",
+  "Vision":"Vision",
+  "Mission":"Mission",
+  "Core Divisions":"Core Divisions",
+  "International Identity":"International Identity",
+  "Innovate Without Limits.":"Innovate Without Limits."
+ },
+ zh:{
+  "01 — Company Identity":"01 — 公司身份",
+  "02 — Vision":"02 — 愿景",
+  "03 — Mission":"03 — 使命",
+  "04 — Core Divisions":"04 — 核心部门",
+  "05 — Business Model":"05 — 商业模式",
+  "06 — Organizational Structure":"06 — 组织结构",
+  "07 — Working Principles":"07 — 工作原则",
+  "08 — International Identity":"08 — 国际身份",
+  "09 — Future Development":"09 — 未来发展",
+  "10 — Core Philosophy":"10 — 核心理念",
+  "Company Profile":"公司简介",
+  "About KREXO":"关于 KREXO",
+  "Our Vision":"我们的愿景",
+  "Our Mission":"我们的使命",
+  "Our Divisions":"我们的部门",
+  "Business Model":"商业模式",
+  "Organizational Structure":"组织结构",
+  "Working Principles":"工作原则",
+  "International Communication":"国际交流",
+  "Future Development":"未来发展",
+  "Technology Division":"技术部门",
+  "Creative Division":"创意部门",
+  "Business Division":"商务部门",
+  "Service-Based Business":"服务型业务",
+  "Product-Based Business":"产品型业务",
+  "Executive Management":"执行管理",
+  "Bahasa Indonesia":"印度尼西亚语",
+  "Simplified Chinese":"简体中文",
+  "Our Philosophy":"我们的理念",
+  "About KREXO":"关于 KREXO",
+  "Core Philosophy":"核心理念",
+  "Company Identity":"公司身份",
+  "Vision":"愿景",
+  "Mission":"使命",
+  "Core Divisions":"核心部门",
+  "International Identity":"国际身份",
+  "Innovate Without Limits.":"无限创新。"
+ }
+};
+
+/* =========================================================
+   UTILITY
+   ========================================================= */
+
+function escapeHTML(value){
+ return String(value)
+ .replace(/&/g,"&amp;")
+ .replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;")
+ .replace(/'/g,"&#39;");
+}
+
+function categoryName(cat){
+ return categoryLabels[currentLanguage][cat]||cat;
+}
+
 function translatedTitle(item){
- return titles[currentLanguage][item.id]||item.title;
+ return titles[currentLanguage][item.id];
 }
+
 function translatedDescription(item){
- return descriptions[currentLanguage][item.id]||item.description;
+ return descriptions[currentLanguage][item.id];
 }
+
+function tr(text){
+ const entry=T[text];
+ return entry?entry[{id:0,en:1,zh:2}[currentLanguage]]:text;
+}
+
+/* =========================================================
+   SAVE BASELINE DOM
+   ========================================================= */
+
+const baselineText=new Map();
+const baselineAttributes=new Map();
+
+function captureBaseline(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+
+ while(node=walker.nextNode()){
+  if(node.nodeValue.trim()){
+   baselineText.set(node,node.nodeValue);
+  }
+ }
+
+ document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el=>{
+  baselineAttributes.set(el,{
+   placeholder:el.getAttribute("placeholder"),
+   title:el.getAttribute("title"),
+   aria:el.getAttribute("aria-label")
+  });
+ });
+}
+
+captureBaseline();
+
+/* FIX: supplemental translations for text nodes that were missed by the original dictionary. */
+const translationFix={
+ "KREXO transforms ideas into digital experiences through creativity,": [
+  "KREXO mengubah ide menjadi pengalaman digital melalui kreativitas,",
+  "KREXO transforms ideas into digital experiences through creativity,",
+  "KREXO 通过创意将想法转化为数字体验，"
+ ],
+ "technology and innovative solutions.":[
+  "teknologi dan solusi inovatif.",
+  "technology and innovative solutions.",
+  "技术与创新解决方案。"
+ ],
+ "Programming":["Pemrograman","Programming","编程"],
+ "Innovate Without Limits.":["Berinovasi Tanpa Batas.","Innovate Without Limits.","无限创新。"],
+ "Artificial Intelligence":["Kecerdasan Buatan","Artificial Intelligence","人工智能"],
+ "Cybersecurity":["Keamanan Siber","Cybersecurity","网络安全"],
+ "Blockchain":["Blockchain","Blockchain","区块链"],
+ "Digital Currency Research":["Riset Mata Uang Digital","Digital Currency Research","数字货币研究"],
+ "Software Engineering":["Rekayasa Perangkat Lunak","Software Engineering","软件工程"],
+ "Digital Infrastructure":["Infrastruktur Digital","Digital Infrastructure","数字基础设施"],
+ "These are future development opportunities, not claims of existing products or services.":["Ini adalah peluang pengembangan masa depan, bukan klaim bahwa produk atau layanan tersebut sudah tersedia.","These are future development opportunities, not claims of existing products or services.","这些是未来发展机会，并不表示相关产品或服务目前已经存在。"],
+ "© 2026 KREXO. All rights reserved.":["© 2026 KREXO. Hak cipta dilindungi.","© 2026 KREXO. All rights reserved.","© 2026 KREXO。版权所有。"]
+};
+function translateSupplement(original){
+ const trimmed=original.trim();
+ const entry=translationFix[trimmed];
+ if(entry){const v=entry[{id:0,en:1,zh:2}[currentLanguage]];return original.replace(trimmed,v);}
+ return original;
+}
+
 
 /* =========================================================
    DOM TRANSLATION
    ========================================================= */
 
-function translateDOM(){
- const dict=D[currentLanguage]||{};
+function translateTextFromBaseline(original){
+ const trimmed=original.trim();
+ const exact=tr(trimmed);
+ if(exact!==trimmed)return original.replace(trimmed,exact);
+ let result=original;
+ const keys=Object.keys(T).sort((a,b)=>b.trim().length-a.trim().length);
+ for(const key of keys){
+  const phrase=key.trim();
+  if(!phrase || !result.includes(phrase))continue;
+  const translated=T[key][{id:0,en:1,zh:2}[currentLanguage]];
+  if(typeof translated!=='string'||translated===key)continue;
+  /* Keep the original node's whitespace while matching dictionary keys with edge spaces. */
+  result=result.split(phrase).join(translated.trim());
+ }
+ return result;
+}
 
+function translateDOM(){
  baselineText.forEach((original,node)=>{
   if(!node.isConnected)return;
+  let translated=translateSupplement(translateTextFromBaseline(original));
 
-  const trimmed=original.trim();
-  const translated=dict[trimmed];
-
-  if(translated!==undefined){
-   const start=original.indexOf(trimmed);
-   const end=start+trimmed.length;
-   node.nodeValue=original.slice(0,start)+translated+original.slice(end);
-  }else{
-   node.nodeValue=original;
+  /* Footer copyright: handle text split into separate DOM text nodes. */
+  if(node.parentElement && node.parentElement.closest("footer")){
+   const copyrightFragments={
+    id:{"All rights reserved.":"Hak cipta dilindungi.","All":"Hak cipta","rights reserved.":"dilindungi.","rights reserved":"dilindungi"},
+    en:{"All rights reserved.":"All rights reserved.","All":"All","rights reserved.":"rights reserved."},
+    zh:{"All rights reserved.":"版权所有。","All":"版权所有","rights reserved.":"。","rights reserved":"。"}
+   };
+   const f=copyrightFragments[currentLanguage]||copyrightFragments.en;
+   const clean=original.trim();
+   if(f[clean])translated=original.replace(clean,f[clean]);
   }
+
+  /* About section heading translation: process text nodes only to preserve nested markup. */
+  if(node.parentElement && node.parentElement.closest("#about")){
+   const clean=original.trim();
+   const aboutMap=aboutTranslations[currentLanguage]||{};
+   if(aboutMap[clean]) translated=original.replace(clean,aboutMap[clean]);
+   else {
+    /* Translate phrases such as A. Technology Division without replacing the whole element. */
+    let result=translated;
+    Object.keys(aboutMap).sort((a,b)=>b.length-a.length).forEach(key=>{
+     if(key && result.includes(key))result=result.split(key).join(aboutMap[key]);
+    });
+    translated=result;
+   }
+  }
+  node.nodeValue=translated;
  });
 
  baselineAttributes.forEach((original,el)=>{
   if(!el.isConnected)return;
-
   ["placeholder","title","aria-label"].forEach(attr=>{
-   const value=original[attr==="aria-label"?"aria":attr];
+   const key=attr==="aria-label"?"aria":attr;
+   const value=original[key];
    if(value===null)return;
-
-   const translated=dict[value];
-   el.setAttribute(attr,translated!==undefined?translated:value);
+   el.setAttribute(attr,translateTextFromBaseline(value));
   });
  });
-
  document.documentElement.lang=currentLanguage==="zh"?"zh-CN":currentLanguage;
 }
 
 /* =========================================================
-   LANGUAGE SWITCHER
+   LANGUAGE SWITCH
    ========================================================= */
 
 function setLanguage(language){
  if(!["id","en","zh"].includes(language))return;
 
- /* Preserve selected services */
  const selectedIDs=getSelectedServices().map(s=>s.id);
-
  currentLanguage=language;
 
  document.querySelectorAll(".language-switcher button").forEach((btn,i)=>{
   btn.classList.toggle("active",i==={id:0,en:1,zh:2}[language]);
  });
 
- /* Restore baseline translations */
  translateDOM();
+ /* Directly set the complete copyright line to avoid text-node fragment translation. */
+ const copyright=document.querySelector("footer .small");
+ if(copyright){
+  copyright.textContent={
+   id:"© 2026 KREXO. Hak cipta dilindungi.",
+   en:"© 2026 KREXO. All rights reserved.",
+   zh:"© 2026 KREXO。版权所有。"
+  }[language];
+ }
 
- /* Navigation */
- const navNames={
-  id:["Home","Services","Catalog","Order","Crew","About Us"],
+ const nav={
+  id:["Beranda","Layanan","Katalog","Pesanan","Crew","Tentang Kami"],
   en:["Home","Services","Catalog","Order","Crew","About Us"],
   zh:["首页","服务","目录","订单","团队","关于我们"]
  };
 
  document.querySelectorAll(".nav button").forEach((btn,i)=>{
-  btn.textContent=navNames[language][i];
+  btn.textContent=nav[language][i];
  });
 
- /* Catalog filters */
  const filterNames={
-  id:["All","Graphic Design","Video Editing","Programming"],
+  id:["Semua","Desain Grafis","Editing Video","Pemrograman"],
   en:["All","Graphic Design","Video Editing","Programming"],
   zh:["全部","平面设计","视频剪辑","编程"]
  };
@@ -1329,12 +1382,10 @@ function setLanguage(language){
   btn.textContent=filterNames[language][i];
  });
 
- /* Update generated content */
  renderCatalog();
  renderOrderServices(selectedIDs);
  renderCrew();
 
- /* Update date fallback */
  if(!document.getElementById("orderSummary").classList.contains("hidden")){
   reviewOrder();
  }
@@ -1367,16 +1418,16 @@ function renderCatalog(){
  const grid=document.getElementById("catalogGrid");
 
  const items=currentFilter==="all"
-  ?CONFIG.catalog
-  :CONFIG.catalog.filter(i=>i.category===currentFilter);
+ ?CONFIG.catalog
+ :CONFIG.catalog.filter(i=>i.category===currentFilter);
 
  grid.innerHTML=items.map(item=>{
-  let mediaHTML=item.mediaType==="image"
-   ?`<img class="catalog-media" src="${escapeHTML(item.media)}" alt="${escapeHTML(translatedTitle(item))}" loading="lazy">`
-   :`<video class="catalog-media" muted playsinline preload="metadata" controls><source src="${escapeHTML(item.media)}"></video>`;
+  const mediaHTML=item.mediaType==="image"
+  ?`<img class="catalog-media" src="${escapeHTML(item.media)}" alt="${escapeHTML(translatedTitle(item))}" loading="lazy">`
+  :`<video class="catalog-media" muted playsinline preload="metadata" controls><source src="${escapeHTML(item.media)}"></video>`;
 
-  const previewText={id:"Preview",en:"Preview",zh:"预览"}[currentLanguage];
-  const orderText={id:"Order Now",en:"Order Now",zh:"立即下单"}[currentLanguage];
+  const preview={id:"Pratinjau",en:"Preview",zh:"预览"}[currentLanguage];
+  const order={id:"Pesan Sekarang",en:"Order Now",zh:"立即下单"}[currentLanguage];
 
   return `
   <article class="card catalog-card">
@@ -1387,8 +1438,8 @@ function renderCatalog(){
     <p>${escapeHTML(translatedDescription(item))}</p>
     <div class="price">${escapeHTML(item.price)}</div>
     <div class="catalog-buttons">
-     <button class="btn btn-secondary" onclick="openPreview('${item.id}')">${previewText}</button>
-     <button class="btn btn-primary" onclick="orderService('${item.id}')">${orderText}</button>
+     <button class="btn btn-secondary" onclick="openPreview('${item.id}')">${preview}</button>
+     <button class="btn btn-primary" onclick="orderService('${item.id}')">${order}</button>
     </div>
    </div>
   </article>`;
@@ -1397,10 +1448,8 @@ function renderCatalog(){
 
 function filterCatalog(cat,button){
  currentFilter=cat;
-
  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
-
  renderCatalog();
 }
 
@@ -1422,7 +1471,6 @@ function openPreview(id){
 
 function closePreview(event){
  if(event&&event.target!==document.getElementById("mediaModal"))return;
-
  document.getElementById("mediaModal").classList.remove("open");
  document.getElementById("previewMedia").innerHTML="";
 }
@@ -1462,13 +1510,12 @@ function renderOrderServices(selectedIDs=[]){
 
 function getSelectedServices(){
  return Array.from(document.querySelectorAll("#orderServices input:checked"))
-  .map(input=>CONFIG.catalog.find(item=>item.id===input.value))
-  .filter(Boolean);
+ .map(input=>CONFIG.catalog.find(item=>item.id===input.value))
+ .filter(Boolean);
 }
 
 function orderService(id){
  showPage("order");
-
  renderOrderServices([id]);
  document.getElementById("serviceWarning").style.display="none";
  clearInvalid("field-services");
@@ -1514,7 +1561,11 @@ function validateOrder(){
   const input=document.getElementById(item.id);
 
   if(!input.value.trim()){
-   setInvalid(item.wrapper);
+   setInvalid(item.wrapper,tr({
+    "field-name":"Nama wajib diisi.",
+    "field-phone":"Nomor WhatsApp wajib diisi.",
+    "field-details":"Detail pesanan wajib diisi."
+   }[item.wrapper]));
    valid=false;
    if(!firstInvalid)firstInvalid=input;
   }else{
@@ -1579,12 +1630,12 @@ function reviewOrder(){
  document.getElementById("sumDetails").textContent=document.getElementById("orderDetails").value.trim();
 
  document.getElementById("sumDate").textContent=
-  document.getElementById("targetDate").value||
-  {id:"Belum ditentukan",en:"Not specified",zh:"未指定"}[currentLanguage];
+ document.getElementById("targetDate").value||
+ {id:"Belum ditentukan",en:"Not specified",zh:"未指定"}[currentLanguage];
 
  document.getElementById("sumReference").textContent=
-  document.getElementById("referenceLink").value.trim()||
-  {id:"Tidak ada",en:"None",zh:"无"}[currentLanguage];
+ document.getElementById("referenceLink").value.trim()||
+ {id:"Tidak ada",en:"None",zh:"无"}[currentLanguage];
 
  document.getElementById("orderFormBox").classList.add("hidden");
  document.getElementById("orderSummary").classList.remove("hidden");
@@ -1595,12 +1646,11 @@ function reviewOrder(){
 function editOrder(){
  document.getElementById("orderSummary").classList.add("hidden");
  document.getElementById("orderFormBox").classList.remove("hidden");
-
  document.getElementById("orderFormBox").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 /* =========================================================
-   WHATSAPP ROUTING
+   WHATSAPP
    ========================================================= */
 
 const orderMessages={
@@ -1610,7 +1660,7 @@ const orderMessages={
   phone:"WhatsApp",
   services:"Layanan",
   details:"Detail Pesanan",
-  date:"Target / Deadline",
+  date:"Target Tanggal / Deadline",
   reference:"Referensi",
   none:"Tidak ada",
   ending:"Mohon informasi lebih lanjut mengenai pesanan saya. Terima kasih!"
@@ -1654,7 +1704,7 @@ function confirmOrder(){
   destination=CONFIG.contacts[currentLanguage][divisions[0]];
  }
 
- if(!destination||destination.includes("REPLACE_")){
+ if(!destination){
   alert({
    id:"Nomor WhatsApp admin belum dikonfigurasi.",
    en:"The WhatsApp administrator number has not been configured.",
@@ -1666,18 +1716,18 @@ function confirmOrder(){
  const L=orderMessages[currentLanguage];
 
  const serviceList=services.map(s=>
-  "- "+translatedTitle(s)+" ("+categoryName(s.category)+" — "+s.price+")"
+ "- "+translatedTitle(s)+" ("+categoryName(s.category)+" — "+s.price+")"
  ).join("\n");
 
  const message=
-  L.intro+"\n\n"+
-  L.name+": "+document.getElementById("customerName").value.trim()+"\n\n"+
-  L.phone+": "+document.getElementById("customerPhone").value.trim()+"\n\n"+
-  L.services+":\n"+serviceList+"\n\n"+
-  L.details+":\n"+document.getElementById("orderDetails").value.trim()+"\n\n"+
-  L.date+": "+(document.getElementById("targetDate").value||L.none)+"\n\n"+
-  L.reference+":\n"+(document.getElementById("referenceLink").value.trim()||L.none)+"\n\n"+
-  L.ending;
+ L.intro+"\n\n"+
+ L.name+": "+document.getElementById("customerName").value.trim()+"\n\n"+
+ L.phone+": "+document.getElementById("customerPhone").value.trim()+"\n\n"+
+ L.services+":\n"+serviceList+"\n\n"+
+ L.details+":\n"+document.getElementById("orderDetails").value.trim()+"\n\n"+
+ L.date+": "+(document.getElementById("targetDate").value||L.none)+"\n\n"+
+ L.reference+":\n"+(document.getElementById("referenceLink").value.trim()||L.none)+"\n\n"+
+ L.ending;
 
  window.open("https://wa.me/"+destination+"?text="+encodeURIComponent(message),"_blank");
 }
@@ -1688,30 +1738,19 @@ function confirmOrder(){
 
 function renderCrew(){
  const grid=document.getElementById("crewGrid");
+ const members=crewData[currentLanguage];
 
- const crew={
-  id:[
-   {initials:"YT",name:"Yuvaka T.",role:"Founder & Head of Creative",description:"Mengembangkan konsep dan ide kreatif KREXO.",skills:"Design • Concept • Editing • Strategy",code:"KREXO / 001"},
-   {initials:"LL",name:"Leonel L.",role:"Head of Technology",description:"Mengembangkan Program,AI,dan Cybersecurity KREXO.",skills:"Programming • Concept • CyberSecurity",code:"KREXO / 002"},
-   {initials:"DLD",name:"Derrick L.D.",role:"Head of Inovation",description:"Mengembangkan Program dan Inovasi baru",skills:"Programming • Concept • Editing • Inovate",code:"KREXO / 003"}
-  ],
-  en:[
-   {initials:"YT",name:"Yuvaka T.",role:"Founder & Head of Creative",description:"Develops KREXO creative concepts and ideas.",skills:"Design • Concept • Editing • Strategy",code:"KREXO / 001"},
-   {initials:"LL",name:"Leonel L.",role:"Head of Technology",description:"Develops KREXO programming, AI and cybersecurity.",skills:"Programming • Concept • CyberSecurity",code:"KREXO / 002"},
-   {initials:"DLD",name:"Derrick L.D.",role:"Head of Innovation",description:"Develops programs and new innovations.",skills:"Programming • Concept • Editing • Innovation",code:"KREXO / 003"}
-  ],
-  zh:[
-   {initials:"YT",name:"Yuvaka T.",role:"创意负责人",description:"开发 KREXO 创意概念与构想。",skills:"设计 • 概念 • 剪辑 • 策略",code:"KREXO / 001"},
-   {initials:"LL",name:"Leonel L.",role:"技术负责人",description:"开发 KREXO 编程、人工智能与网络安全。",skills:"编程 • 概念 • 网络安全",code:"KREXO / 002"},
-   {initials:"DLD",name:"Derrick L.D.",role:"创新负责人",description:"开发程序与创新项目。",skills:"编程 • 概念 • 剪辑 • 创新",code:"KREXO / 003"}
-  ]
+ const memberLabel={
+  id:"ANGGOTA",
+  en:"MEMBER",
+  zh:"成员"
  }[currentLanguage];
 
- grid.innerHTML=crew.map((member,index)=>`
+ grid.innerHTML=members.map((member,index)=>`
  <div class="crew-card">
   <div class="crew-top">
    <div class="crew-avatar">${escapeHTML(member.initials)}</div>
-   <div class="crew-number">${currentLanguage==="zh"?"成员":"MEMBER"} ${String(index+1).padStart(2,"0")}</div>
+   <div class="crew-number">${memberLabel} ${String(index+1).padStart(2,"0")}</div>
   </div>
   <div class="crew-brand">KREXO CREATIVE STUDIO</div>
   <h3 class="crew-name">${escapeHTML(member.name)}</h3>
@@ -1720,7 +1759,7 @@ function renderCrew(){
   <div class="crew-divider"></div>
   <div class="crew-footer">
    <div class="crew-skills">${escapeHTML(member.skills)}</div>
-   <div class="crew-code">${escapeHTML(member.code)}</div>
+   <div class="crew-code">KREXO / ${String(index+1).padStart(3,"0")}</div>
   </div>
  </div>
  `).join("");
@@ -1733,9 +1772,9 @@ function renderCrew(){
 renderCatalog();
 renderOrderServices();
 renderCrew();
-
 setLanguage("id");
+
 </script>
 
 </body>  
-   </html>
+  </html>
