@@ -1,714 +1,1008 @@
-<!DOCTYPE html>  <html lang="id">    <head>    
-<meta charset="UTF-8">    
-<meta name="viewport" content="width=device-width,initial-scale=1">    
-<meta name="theme-color" content="#080b08">    
-<title>KREXO | Creative Digital Studio</title>    
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">  <style>    
-:root{    
---bg:#080b08;    
---surface:#111711;    
---surface2:#182018;    
---green:#b5ff39;    
---green2:#70e500;    
---white:#f5f7f3;    
---muted:#92998e;    
---red:#ff6464;    
-}    
-*{box-sizing:border-box;margin:0;padding:0}    
-body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif;line-height:1.6}    
-button,input,textarea,select{font:inherit}    
-button{cursor:pointer}    
-.container{width:min(1120px,92%);margin:auto}    
-.hidden{display:none!important}    
-.page{display:none;padding:45px 0 80px}    
-.page.active{display:block}    
-h1,h2,h3{line-height:1.25}    
-h1{font-size:clamp(36px,6vw,68px);font-weight:900}    
-h2{font-size:clamp(26px,4vw,40px);margin-bottom:20px}    
-h3{font-size:20px}    
-p{margin:8px 0}    
-a{color:inherit;text-decoration:none}    
-.muted{color:var(--muted)}    
-.green{color:var(--green)}    
-.small{font-size:13px;color:var(--muted)}    
-.eyebrow{    
-text-transform:uppercase;letter-spacing:3px;    
-font-size:12px;color:var(--green);font-weight:800;margin-bottom:14px    
-}    
-.btn{    
-border:1px solid transparent;border-radius:12px;padding:12px 18px;    
-font-weight:700;transition:.2s;display:inline-flex;    
-align-items:center;justify-content:center;gap:8px    
-}    
-.btn:hover{transform:translateY(-2px)}    
-.btn-primary{color:#080b08;background:linear-gradient(120deg,#c5ff54,#70e500)}    
-.btn-secondary{background:var(--surface2);border-color:#293329;color:white}    
-header{    
-position:sticky;top:0;z-index:50;background:rgba(8,11,8,.94);    
-backdrop-filter:blur(16px);border-bottom:1px solid #202820    
-}    
-.navbar{display:flex;align-items:center;gap:22px;padding:15px 0}    
-.brand{font-weight:900;font-size:24px;white-space:nowrap}    
-.brand-x{color:var(--green)}    
-.nav{    
-display:flex;gap:20px;overflow-x:auto;white-space:nowrap;    
-flex:1;scrollbar-width:none    
-}    
-.nav::-webkit-scrollbar{display:none}    
-.nav button{    
-color:var(--muted);border:0;border-bottom:2px solid transparent;    
-background:none;padding:8px 2px;font-size:13px;font-weight:700    
-}    
-.nav button.active{color:var(--green);border-bottom-color:var(--green)}    
-.hero{    
-padding:65px 0 50px;display:grid;    
-grid-template-columns:1.3fr .7fr;gap:40px;align-items:center    
-}    
-.hero h1 span{color:var(--green)}    
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}    
-.hero-box{    
-background:linear-gradient(145deg,#182218,#0d120d);    
-border:1px solid #293329;border-radius:28px;padding:32px    
-}    
-.hero-box .big{font-size:64px;font-weight:900;letter-spacing:-5px;color:var(--green)}    
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}    
-.stat{background:var(--surface);padding:15px;border-radius:14px;border:1px solid #222b22}    
-.stat strong{display:block;color:var(--green)}    
-.section-head{margin-bottom:25px}    
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}    
-.card{    
-background:var(--surface);border:1px solid #232c23;    
-border-radius:18px;padding:22px;transition:.2s    
-}    
-.card:hover{border-color:#526c35;transform:translateY(-3px)}    
-.card p{color:var(--muted)}    
-.card-icon{font-size:27px;margin-bottom:15px}    
-.tag{    
-display:inline-block;padding:5px 10px;border-radius:30px;    
-background:#202a20;color:var(--green);font-size:11px;font-weight:800;margin-bottom:12px    
-}    
-.price{color:var(--green);font-size:18px;font-weight:800;margin-top:10px}    
-.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}    
-.catalog-card{overflow:hidden;padding:0}    
-.catalog-media{    
-width:100%;height:220px;object-fit:cover;    
-background:#202820;display:block    
-}    
-.catalog-body{padding:20px}    
-.catalog-body .price{font-size:16px}    
-.catalog-buttons{display:flex;gap:8px;margin-top:15px}    
-.catalog-buttons .btn{flex:1;font-size:12px;padding:10px}    
-.filter-row{    
-display:flex;gap:10px;overflow-x:auto;margin:20px 0;scrollbar-width:none    
-}    
-.filter{    
-border:1px solid #2a342a;background:var(--surface);    
-color:white;padding:9px 15px;border-radius:30px;white-space:nowrap    
-}    
-.filter.active{background:var(--green);color:black;border-color:var(--green)}    
-.form-box{    
-background:var(--surface);border:1px solid #283128;    
-border-radius:20px;padding:28px    
-}    
-.field{margin-bottom:18px}    
-.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}    
-.field input,.field textarea,.field select{    
-width:100%;background:#0a0e0a;color:white;    
-border:1px solid #303a30;border-radius:12px;padding:13px;outline:none    
-}    
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}    
-.field textarea{resize:vertical;min-height:120px}    
-.field select option{background:#111711}    
-.field .error-text{display:none;color:var(--red);font-size:12px;margin-top:6px}    
-.field.invalid input,.field.invalid textarea,.field.invalid select{    
-border-color:var(--red);box-shadow:0 0 0 1px rgba(255,100,100,.15)    
-}    
-.field.invalid .error-text{display:block}    
-.service-select-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}    
-.service-choice{    
-border:1px solid #303a30;background:#0a0e0a;border-radius:12px;    
-padding:14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start    
-}    
-.service-choice:hover{border-color:var(--green)}    
-.service-choice.selected{border-color:var(--green);background:#172117}    
-.service-choice input{accent-color:var(--green);margin-top:4px}    
-.service-choice strong{font-size:13px;display:block}    
-.service-choice small{color:var(--muted)}    
-#serviceWarning{color:var(--red);font-size:13px;margin-top:10px;display:none}    
-.summary{    
-background:#0b110b;border:1px solid #344334;border-radius:18px;    
-padding:25px;margin-top:25px    
-}    
-.summary-row{padding:12px 0;border-bottom:1px solid #222b22}    
-.summary-row:last-child{border-bottom:none}    
-.summary-label{color:var(--muted);font-size:12px}    
-.summary-value{white-space:pre-wrap;word-break:break-word}    
-.summary-services{display:flex;flex-direction:column;gap:8px}    
-.summary-service{border:1px solid #293329;background:var(--surface);padding:12px;border-radius:12px}    
-.summary-service strong{display:block}    
-.summary-service small{color:var(--green)}    
-.summary-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}    
-.notice{    
-border:1px solid #394739;background:#121912;    
-border-radius:14px;padding:15px;font-size:13px;margin:15px 0    
-}    /* CREW CARD */
+<!DOCTYPE html>  <html lang="id">    <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b08">
+<meta name="description" content="KREXO is a global digital studio for graphic design, video editing and programming. Order projects in Indonesian, English or Chinese.">
+<script>
+document.documentElement.classList.add("js-anim");
+document.documentElement.setAttribute("data-skel",/^#?(home)?$/.test(location.hash)?"home":"page");
+setTimeout(function(){document.documentElement.classList.add("anim-ready");},3500);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>KREXO | Creative Digital Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">  <style>
+/* =========================================================
+   KREXO — REDESIGN
+   Palette unchanged. Type: Space Grotesk (display) + DM Sans (body).
+   ========================================================= */
+:root{
+--bg:#080b08;
+--surface:#111711;
+--surface2:#182018;
+--green:#b5ff39;
+--green2:#70e500;
+--white:#f5f7f3;
+--muted:#92998e;
+--red:#ff6464;
 
-.crew-grid{display:grid;grid-template-columns:1fr;gap:24px}
-.crew-card{
+--line:#232c23;
+--line-strong:#293329;
+--line-input:#303a30;
+--field:#0a0e0a;
+--deep:#0b110b;
+
+--r-sm:12px;
+--r-md:18px;
+--r-lg:26px;
+--r-xl:34px;
+
+--font-display:"Space Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+--font-body:"DM Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+--ease:cubic-bezier(.22,1,.36,1);
+--dur-fast:.2s;
+--dur-med:.35s;
+--dur-slow:.55s;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{
+background:var(--bg);color:var(--white);
+font-family:var(--font-body);font-size:16px;line-height:1.65;
+-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility
+}
+body.modal-open{overflow:hidden}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+p{margin:8px 0}
+.container{width:min(1160px,92%);margin:auto}
+.hidden{display:none!important}
+.page{display:none;padding:40px 0 100px}
+.page.active{display:block}
+.muted{color:var(--muted)}
+.green{color:var(--green)}
+.small{font-size:13px;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.1;letter-spacing:-.025em;overflow-wrap:break-word}
+h1{font-size:clamp(42px,6.6vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1}
+h2{font-size:clamp(30px,5vw,54px);font-weight:700;letter-spacing:-.035em;margin-bottom:16px}
+h3{font-size:21px;font-weight:600}
+h4{font-size:17px;font-weight:600}
+
+.eyebrow{
+display:inline-flex;align-items:center;gap:12px;
+text-transform:uppercase;letter-spacing:.22em;
+font-size:12px;font-weight:700;color:var(--green);margin-bottom:18px
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+
+/* ---------- Background: glow + blueprint grid ---------- */
+body::before{
+content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;will-change:transform;
+background:
+radial-gradient(38% 32% at 18% 14%,rgba(181,255,57,.09),transparent 70%),
+radial-gradient(34% 30% at 86% 72%,rgba(112,229,0,.07),transparent 70%);
+animation:drift 24s ease-in-out infinite alternate
+}
+body::after{
+content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-image:
+linear-gradient(rgba(181,255,57,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(181,255,57,.035) 1px,transparent 1px);
+background-size:56px 56px;
+-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent 75%);
+mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent 75%)
+}
+
+/* ---------- Focus ---------- */
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+
+/* ---------- Buttons ---------- */
+.btn{
 position:relative;overflow:hidden;
-background:linear-gradient(145deg,#111711 0%,#0b100b 100%);
-border:1px solid rgba(181,255,57,.75);
-border-radius:32px;padding:42px;min-height:420px;transition:.3s
+display:inline-flex;align-items:center;justify-content:center;gap:10px;
+min-height:46px;padding:12px 24px;
+border:1px solid transparent;border-radius:999px;
+font-weight:700;font-size:14px;letter-spacing:.01em;
+transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-med) ease,background var(--dur-fast) ease,border-color var(--dur-fast) ease,color var(--dur-fast) ease
 }
-.crew-card:hover{
-border-color:#b5ff39;box-shadow:0 0 25px rgba(181,255,57,.08);
-transform:translateY(-3px)
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn-primary{
+color:#080b08;background:linear-gradient(120deg,var(--green),var(--green2));
+box-shadow:0 10px 30px -12px rgba(181,255,57,.55)
 }
-.crew-card::before{
-content:"K";position:absolute;right:-30px;bottom:-90px;
-font-size:300px;font-weight:900;line-height:1;
-color:rgba(181,255,57,.025);pointer-events:none
+.btn-primary:hover{box-shadow:0 16px 38px -10px rgba(181,255,57,.7)}
+.btn-primary::after{
+content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);
+transform:translateX(-130%)
 }
-.crew-top{
-display:flex;align-items:center;justify-content:space-between;
-position:relative;z-index:2
-}
-.crew-avatar{
-width:95px;height:95px;border-radius:50%;
-border:1px solid #b5ff39;background:rgba(181,255,57,.04);
-color:#b5ff39;display:flex;align-items:center;justify-content:center;
-font-size:36px;font-weight:800;margin:0
-}
-.crew-number{color:#8c9488;font-size:13px;font-weight:800;letter-spacing:1px}
-.crew-brand{
-position:relative;z-index:2;margin-top:40px;
-font-size:13px;font-weight:900;letter-spacing:4px;color:#b5ff39
-}
-.crew-name{
-position:relative;z-index:2;font-size:38px;font-weight:800;
-margin:5px 0;letter-spacing:-1px
-}
-.crew-position{
-position:relative;z-index:2;color:#b5ff39;
-font-weight:800;letter-spacing:1px;font-size:16px
-}
-.crew-description{position:relative;z-index:2;color:#92998e;font-size:16px;margin-top:20px}
-.crew-divider{height:1px;background:#303830;margin:30px 0 20px}
-.crew-footer{
-position:relative;z-index:2;display:flex;align-items:center;
-justify-content:space-between;gap:15px;flex-wrap:wrap
-}
-.crew-skills{color:#92998e;font-size:13px;letter-spacing:.3px}
-.crew-code{color:#92998e;font-size:13px;white-space:nowrap}
+@media(hover:hover){.btn-primary:hover::after{transform:translateX(130%);transition:transform .7s var(--ease)}}
+.btn-secondary{background:transparent;border-color:var(--line-input);color:var(--white)}
+.btn-secondary:hover{border-color:var(--green);color:var(--green);background:rgba(181,255,57,.06)}
 
-/* ABOUT */
-
-.about-block{
-background:var(--surface);border:1px solid #273127;
-border-radius:20px;padding:25px;margin:20px 0
+/* ---------- Header: floating pill ---------- */
+header{position:sticky;top:0;z-index:50;padding:12px 0 0;pointer-events:none}
+header::after{
+content:"";position:absolute;left:0;right:0;top:0;height:2px;
+background:linear-gradient(90deg,var(--green),var(--green2));
+transform:scaleX(var(--progress,0));transform-origin:left;pointer-events:none
 }
-.about-block h3{margin-bottom:15px;color:var(--green)}
-.about-block ul{padding-left:20px;color:var(--muted)}
-.about-block li{margin:6px 0}
-.acronym-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.acronym{
-text-align:center;background:#0b110b;border:1px solid #293329;
-border-radius:15px;padding:18px 8px
+.navbar{
+pointer-events:auto;
+display:flex;align-items:center;gap:14px;padding:6px 6px 6px 24px;
+background:rgba(17,23,17,.72);
+-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+border:1px solid var(--line);border-radius:999px;
+transition:border-color var(--dur-med) ease,box-shadow var(--dur-med) ease
 }
-.acronym strong{display:block;font-size:32px;color:var(--green)}
-.acronym span{font-size:12px}
-.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.division{background:#0b110b;border:1px solid #293329;border-radius:16px;padding:20px}
-.division h4{color:var(--green);margin-bottom:10px}
-.division ul{padding-left:18px;color:var(--muted);font-size:13px}
-
-/* MODAL */
-
-.modal{
-position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);
-display:none;align-items:center;justify-content:center;padding:20px
+header.scrolled .navbar{border-color:var(--line-strong);box-shadow:0 18px 40px -18px rgba(0,0,0,.85)}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:700;font-size:23px;letter-spacing:-.03em;white-space:nowrap}
+.brand-x{color:var(--green)}
+.nav{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;flex:1;justify-content:center;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{
+min-height:44px;padding:8px 16px;border:0;border-radius:999px;
+background:transparent;color:var(--muted);font-size:13px;font-weight:600;
+transition:color var(--dur-fast) ease,background var(--dur-fast) ease
 }
-.modal.open{display:flex}
-.modal-content{
-background:var(--surface);border:1px solid #334033;border-radius:20px;
-width:min(850px,100%);max-height:90vh;overflow:auto;padding:20px
-}
-.modal-top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:15px}
-.modal-close{background:#202820;border:1px solid #334033;color:white;border-radius:10px;padding:8px 14px}
-#previewMedia img,#previewMedia video{
-width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#050805
-}
-footer{border-top:1px solid #202820;padding:30px 0;text-align:center;color:var(--muted)}
-
-@media(max-width:800px){
-.hero{grid-template-columns:1fr}
-.grid,.catalog-grid{grid-template-columns:repeat(2,1fr)}
-.about-grid{grid-template-columns:1fr}
-}
-@media(max-width:560px){
-.navbar{gap:12px;align-items:flex-start;flex-direction:column}
-.nav{width:100%;gap:16px}
-.hero{padding:40px 0}
-.grid,.catalog-grid{grid-template-columns:1fr}
-.service-select-grid{grid-template-columns:1fr}
-.form-box{padding:18px}
-.stats{grid-template-columns:1fr}
-.acronym-grid{grid-template-columns:repeat(5,1fr)}
-.acronym{padding:12px 4px}
-.acronym strong{font-size:24px}
-.acronym span{font-size:10px}
-.catalog-media{height:200px}
-.crew-card{padding:28px 24px;border-radius:28px;min-height:390px}
-.crew-avatar{width:78px;height:78px;font-size:30px}
-.crew-brand{margin-top:35px;letter-spacing:3px;font-size:11px}
-.crew-name{font-size:30px}
-.crew-position{font-size:14px}
-.crew-description{font-size:14px}
-.crew-footer{gap:10px}
-.crew-skills,.crew-code{font-size:11px}
-}
-
-/* KREXO LANGUAGE SWITCHER — ADDITION */
-.language-switcher{
-display:flex;
-gap:5px;
-margin-left:auto;
-flex-shrink:0
-}
+.nav button:hover{color:var(--white);background:rgba(245,247,243,.06)}
+.nav button.active{color:#080b08;background:var(--green)}
+.language-switcher{display:flex;gap:2px;padding:3px;margin-left:auto;flex-shrink:0;background:var(--field);border:1px solid var(--line);border-radius:999px}
 .language-switcher button{
-background:var(--surface2);
-border:1px solid #293329;
-color:var(--muted);
-border-radius:8px;
-padding:7px 10px;
-font-size:12px;
-font-weight:800
+min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:999px;
+background:transparent;color:var(--muted);font-size:12px;font-weight:700;
+transition:background var(--dur-fast) ease,color var(--dur-fast) ease,transform var(--dur-fast) ease
 }
-.language-switcher button.active{
-border-color:var(--green);
-color:var(--green)
+.language-switcher button:active{transform:scale(.94)}
+.language-switcher button.active{background:var(--surface2);color:var(--green);box-shadow:inset 0 0 0 1px rgba(181,255,57,.5)}
+
+/* ---------- Section heads ---------- */
+.section-head{margin-bottom:38px;max-width:720px}
+.section-head h2{margin-bottom:12px}
+.section-head p.muted{font-size:17px}
+
+/* ---------- Hero ---------- */
+.hero{
+display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);
+gap:56px;align-items:center;padding:72px 0 64px
 }
-@media(max-width:560px){
-.language-switcher{margin-left:0}
+.hero h1 span{color:var(--green);background:linear-gradient(transparent 80%,rgba(181,255,57,.22) 80%)}
+.hero p.muted{font-size:18px;line-height:1.7}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+
+.hero-box{
+position:relative;overflow:hidden;padding:34px;
+background:linear-gradient(160deg,var(--surface2) 0%,#0d120d 70%);
+border:1px solid var(--line-strong);border-radius:var(--r-xl)
+}
+.hero-box::before{
+content:"";position:absolute;inset:0;pointer-events:none;
+background-image:
+linear-gradient(rgba(181,255,57,.07) 1px,transparent 1px),
+linear-gradient(90deg,rgba(181,255,57,.07) 1px,transparent 1px);
+background-size:30px 30px;
+-webkit-mask-image:radial-gradient(circle at 100% 0,#000,transparent 65%);
+mask-image:radial-gradient(circle at 100% 0,#000,transparent 65%)
+}
+.hero-box > *{position:relative}
+.hero-box .big{
+font-family:var(--font-display);font-size:clamp(64px,7.2vw,92px);font-weight:700;
+letter-spacing:-.06em;line-height:1;margin:6px 0 22px;color:var(--green);
+animation:float 6s ease-in-out infinite,glow 4s ease-in-out infinite alternate
+}
+.hero-box h3{font-size:22px}
+.stats{display:grid;grid-template-columns:1fr;margin-top:26px;border-top:1px solid var(--line-strong)}
+.stat{
+display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+padding:14px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0
+}
+.stat:last-child{border-bottom:0;padding-bottom:0}
+.stat strong{font-family:var(--font-display);font-size:14px;letter-spacing:.1em;color:var(--green)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#services .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+position:relative;display:flex;flex-direction:column;align-items:flex-start;
+padding:26px;background:linear-gradient(180deg,var(--surface) 0%,#0d120d 100%);
+border:1px solid var(--line);border-radius:var(--r-lg);
+transition:border-color var(--dur-med) ease,transform var(--dur-med) var(--ease),box-shadow var(--dur-med) ease
+}
+.card:hover{border-color:#526c35;transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(181,255,57,.3)}
+.card::after{
+content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(181,255,57,.1),transparent 60%);
+transition:opacity var(--dur-med) ease
+}
+@media(hover:hover){.card:hover::after{opacity:1}}
+.card h3{margin-bottom:6px}
+.card p{flex:1;color:var(--muted);font-size:15px}
+.card-icon{
+display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;
+border-radius:14px;background:rgba(181,255,57,.08);border:1px solid rgba(181,255,57,.28);
+color:var(--green);font-size:20px;transition:transform var(--dur-med) var(--ease)
+}
+.card:hover .card-icon{transform:scale(1.12) rotate(-6deg)}
+.tag{
+display:inline-flex;align-items:center;padding:4px 12px;margin-bottom:14px;
+border-radius:999px;background:rgba(181,255,57,.08);border:1px solid rgba(181,255,57,.22);
+color:var(--green);font-size:11px;font-weight:700;letter-spacing:.04em
+}
+.price{font-family:var(--font-display);color:var(--green);font-size:22px;font-weight:700;letter-spacing:-.02em;margin:18px 0 14px}
+#services .card > .btn{width:100%}
+
+/* Home cards: link-style action */
+#home .grid .card .btn-secondary{
+min-height:44px;padding:0;margin-top:18px;border:0;background:none;
+color:var(--green);justify-content:flex-start
+}
+#home .grid .card .btn-secondary::after{content:"→";transition:transform var(--dur-fast) var(--ease)}
+#home .grid .card .btn-secondary:hover::after{transform:translateX(5px)}
+
+/* ---------- Catalog ---------- */
+.filter-row{display:flex;gap:10px;overflow-x:auto;margin:0 0 32px;padding:2px 2px 6px;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter{
+min-height:44px;padding:0 22px;white-space:nowrap;
+border:1px solid var(--line-input);background:transparent;color:var(--white);
+border-radius:999px;font-weight:600;font-size:14px;
+transition:background var(--dur-fast) ease,color var(--dur-fast) ease,border-color var(--dur-fast) ease,transform var(--dur-fast) ease
+}
+.filter:hover{border-color:var(--green)}
+.filter:active{transform:scale(.94)}
+.filter.active{background:var(--green);color:#080b08;border-color:var(--green)}
+
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.catalog-card{align-items:stretch;padding:0;overflow:hidden}
+.catalog-card .media-wrap{aspect-ratio:16/10;width:100%}
+.catalog-card .media-wrap > .catalog-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--surface2)}
+.catalog-card:hover img.catalog-media{transform:scale(1.05)}
+.catalog-card .tag{
+position:absolute;top:14px;left:14px;z-index:2;margin:0;
+background:rgba(8,11,8,.72);border-color:rgba(181,255,57,.35);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
+}
+.catalog-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.catalog-body .price{font-size:19px;margin:14px 0 18px}
+.catalog-buttons{display:flex;gap:10px;margin-top:auto}
+.catalog-buttons .btn{flex:1;min-height:44px;padding:10px 14px;font-size:13px}
+
+/* ---------- Order ---------- */
+#order .container{max-width:960px!important}
+.form-box{
+padding:36px;background:linear-gradient(180deg,var(--surface),#0d120d);
+border:1px solid var(--line-strong);border-radius:var(--r-xl)
+}
+#orderForm{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+#orderForm > #field-services,#orderForm > #field-details,#orderForm > .notice,#orderForm > .btn{grid-column:1/-1}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:600;font-size:13px;letter-spacing:.02em;margin-bottom:8px}
+.field input,.field textarea,.field select{
+width:100%;padding:14px 16px;background:var(--field);color:var(--white);
+border:1px solid var(--line-input);border-radius:var(--r-sm);outline:none;
+transition:border-color var(--dur-fast) ease,box-shadow var(--dur-fast) ease
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.75}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(181,255,57,.12)}
+.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.field textarea{resize:vertical;min-height:120px}
+#referenceLink{min-height:92px}
+.field select option{background:var(--surface)}
+.field .error-text{display:none;color:var(--red);font-size:12px;margin-top:6px}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,100,100,.14)}
+.field.invalid .error-text{display:block}
+#field-services.invalid .service-choice{border-color:var(--red)}
+#field-services.invalid .service-choice.selected{border-color:var(--green)}
+#serviceWarning{display:none;color:var(--red);font-size:13px;margin-top:10px}
+
+.service-select-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field .service-choice{
+display:flex;gap:12px;align-items:flex-start;margin:0;padding:16px;cursor:pointer;font-size:inherit;font-weight:inherit;letter-spacing:normal;
+background:var(--field);border:1px solid var(--line-input);border-radius:14px;
+transition:border-color var(--dur-fast) ease,background var(--dur-fast) ease,transform var(--dur-fast) ease
+}
+.service-choice:hover{border-color:var(--green)}
+.service-choice:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.service-choice.selected{border-color:var(--green);background:#172117;box-shadow:inset 0 0 0 1px rgba(181,255,57,.25)}
+.service-choice input{
+-webkit-appearance:none;appearance:none;flex:none;display:grid;place-content:center;
+width:20px;height:20px;margin-top:2px;background:transparent;
+border:1.5px solid var(--line-input);border-radius:6px;transition:background var(--dur-fast) ease,border-color var(--dur-fast) ease
+}
+.service-choice input:checked{background:var(--green);border-color:var(--green)}
+.service-choice input:checked::after{
+content:"";width:10px;height:10px;background:#080b08;
+clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%)
+}
+.service-choice strong{display:block;font-family:var(--font-display);font-size:14px;font-weight:600;line-height:1.3}
+.service-choice small{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+
+.notice{
+position:relative;margin:20px 0;padding:16px 18px 16px 24px;
+background:#121912;border:1px solid #394739;border-radius:var(--r-sm);
+font-size:13.5px;color:var(--muted)
+}
+.notice::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--green)}
+
+.summary{
+position:relative;overflow:hidden;margin-top:28px;padding:34px;
+background:var(--deep);border:1px solid #344334;border-radius:var(--r-xl)
+}
+.summary::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green2))}
+.summary-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px dashed var(--line-strong)}
+.summary-row:last-of-type{border-bottom:none}
+.summary-label{color:var(--muted);font-size:12px;letter-spacing:.08em}
+.summary-value{white-space:pre-wrap;word-break:break-word}
+.summary-services{display:flex;flex-direction:column;gap:8px}
+.summary-service{padding:12px 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm)}
+.summary-service strong{display:block;font-family:var(--font-display);font-weight:600}
+.summary-service small{color:var(--green)}
+.summary-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* ---------- Crew ---------- */
+.crew-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.crew-card{
+position:relative;overflow:hidden;display:flex;flex-direction:column;
+padding:32px;min-height:440px;
+background:linear-gradient(160deg,var(--surface) 0%,#0b100b 100%);
+border:1px solid rgba(181,255,57,.35);border-radius:var(--r-xl);
+transition:border-color var(--dur-med) ease,box-shadow var(--dur-med) ease,transform var(--dur-med) var(--ease)
+}
+.crew-card:hover{border-color:var(--green);box-shadow:0 24px 60px -30px rgba(181,255,57,.4);transform:translateY(-4px)}
+.crew-card::before{
+content:"K";position:absolute;right:-24px;bottom:-70px;
+font-family:var(--font-display);font-size:260px;font-weight:700;line-height:1;
+color:rgba(181,255,57,.04);pointer-events:none
+}
+.crew-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.crew-avatar{
+display:flex;align-items:center;justify-content:center;width:76px;height:76px;margin:0;
+border-radius:50%;border:1px solid var(--green);background:rgba(181,255,57,.06);
+color:var(--green);font-family:var(--font-display);font-size:28px;font-weight:700
+}
+.crew-number{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.1em}
+.crew-brand{position:relative;z-index:2;margin-top:36px;font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--green)}
+.crew-name{position:relative;z-index:2;margin:6px 0 4px;font-size:30px;font-weight:700;letter-spacing:-.03em}
+.crew-position{position:relative;z-index:2;color:var(--green);font-weight:600;font-size:15px}
+.crew-description{position:relative;z-index:2;flex:1;margin-top:18px;color:var(--muted);font-size:15px}
+.crew-divider{height:1px;background:var(--line-input);margin:26px 0 18px;position:relative;z-index:2}
+.crew-footer{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.crew-skills,.crew-code{color:var(--muted);font-size:12.5px}
+.crew-code{white-space:nowrap}
+
+/* ---------- About ---------- */
+.about-block{
+position:relative;margin:20px 0;padding:36px;
+background:linear-gradient(180deg,var(--surface),#0d120d);
+border:1px solid var(--line);border-radius:var(--r-xl)
+}
+.about-block h2{font-size:clamp(34px,5vw,56px)}
+.about-block h3{margin-bottom:18px;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em}
+.about-block p strong{color:var(--white);font-weight:600}
+.about-block ul,.division ul{list-style:none;padding:0;color:var(--muted)}
+.about-block li{position:relative;margin:8px 0;padding-left:22px}
+.about-block li::before{content:"";position:absolute;left:0;top:.8em;width:9px;height:2px;border-radius:2px;background:var(--green)}
+.acronym-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.acronym{
+text-align:center;padding:26px 8px;background:var(--deep);
+border:1px solid var(--line-strong);border-radius:20px;transition:border-color var(--dur-med) ease,transform var(--dur-med) var(--ease)
+}
+.acronym:hover{border-color:#526c35;transform:translateY(-3px)}
+.acronym strong{display:block;font-family:var(--font-display);font-size:44px;line-height:1.1;color:var(--green)}
+.acronym span{font-size:12px;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.division{padding:22px;background:var(--deep);border:1px solid var(--line-strong);border-radius:20px}
+.division h4{color:var(--green);margin-bottom:10px}
+.division ul{font-size:14px}
+.division li{margin:6px 0}
+.about-block[style*="center"]{
+padding:64px 28px;
+background:radial-gradient(120% 140% at 50% 0%,rgba(181,255,57,.12),transparent 60%),linear-gradient(180deg,var(--surface),#0d120d);
+border-color:rgba(181,255,57,.35)
+}
+.about-block[style*="center"] h2{font-size:clamp(30px,5.4vw,64px)}
+
+/* ---------- Currency note ---------- */
+.currency-note{margin-top:10px;max-width:680px}
+.currency-note a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- Modal ---------- */
+.modal{
+position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+background:rgba(8,11,8,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+overscroll-behavior:contain
+}
+.modal.open{display:flex;animation:fadeIn var(--dur-fast) ease}
+.modal-content{
+width:min(880px,100%);max-height:90vh;overflow:auto;padding:22px;
+background:var(--surface);border:1px solid #334033;border-radius:var(--r-lg)
+}
+.modal.open .modal-content{animation:popIn var(--dur-med) var(--ease)}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}
+.modal-close{
+min-height:44px;padding:8px 18px;background:var(--surface2);border:1px solid #334033;
+color:var(--white);border-radius:999px;font-weight:600;transition:border-color var(--dur-fast) ease,color var(--dur-fast) ease
+}
+.modal-close:hover{border-color:var(--green);color:var(--green)}
+#previewMedia img,#previewMedia video{width:100%;max-height:70vh;object-fit:contain;border-radius:var(--r-sm);background:#050805}
+
+/* ---------- Footer ---------- */
+footer{margin-top:20px;padding:52px 0 60px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+footer .brand{font-size:30px;color:var(--white)}
+
+/* ---------- Media + price skeletons ---------- */
+.media-wrap{position:relative;overflow:hidden;background:#162016;line-height:0}
+.media-wrap img,.media-wrap video{transition:opacity .45s ease,transform .6s var(--ease)}
+.media-wrap.is-loading img,.media-wrap.is-loading video{opacity:0}
+.media-wrap.preview{border-radius:var(--r-sm)}
+.media-wrap.is-error img,.media-wrap.is-error video{opacity:0}
+.media-wrap.is-error{
+background-color:var(--surface2);
+background-image:linear-gradient(rgba(181,255,57,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(181,255,57,.06) 1px,transparent 1px);
+background-size:28px 28px
+}
+.media-wrap.preview.is-error{min-height:240px}
+.media-wrap.preview.is-loading{min-height:240px}
+
+.sk{position:relative;overflow:hidden;background:var(--surface2);border-radius:10px}
+.sk::after,.media-wrap.is-loading::after,
+html.rates-loading:not([data-cur="IDR"]) .price::after{
+content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-100%);
+background:linear-gradient(90deg,transparent,rgba(181,255,57,.14),transparent);
+animation:sweep 1.4s ease-in-out infinite
+}
+html.rates-loading:not([data-cur="IDR"]) .price{
+position:relative;overflow:hidden;width:max-content;min-width:92px;border-radius:8px;
+color:transparent;background:var(--surface2)
 }
 
+/* ---------- First-load skeleton (mirrors the real layout) ---------- */
+.skeleton-screen{display:none}
+.js-anim:not(.anim-ready) .skeleton-screen{display:block}
+html.skel-out .skeleton-screen{opacity:0;transition:opacity .25s ease}
+.js-anim:not(.anim-ready) main,.js-anim:not(.anim-ready) footer{display:none}
+.sk-wrap{padding-bottom:80px}
+.sk-page{display:none;padding-top:40px}
+html[data-skel="page"] .sk-home{display:none}
+html[data-skel="page"] .sk-page{display:block}
+.sk-eyebrow{width:170px;height:12px;margin-bottom:22px}
+.sk-h1{height:clamp(40px,6vw,72px);margin-bottom:14px;border-radius:14px}
+.sk-line{height:14px;margin-top:12px}
+.sk-w80{width:80%}.sk-w70{width:70%}.sk-w60{width:60%}
+.sk-row{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.sk-btn{width:170px;height:46px;border-radius:999px}
+.sk-btn2{width:150px}
+.sk-box{height:380px;border-radius:var(--r-xl)}
+.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sk-card{height:230px;border-radius:var(--r-lg)}
+.sk-title{width:min(420px,70%);height:clamp(32px,5vw,52px);margin-bottom:14px;border-radius:12px}
+.sk-sub{width:min(560px,90%);height:16px;margin-bottom:38px}
+
+/* ---------- Motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes langIn{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes errIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes glow{from{text-shadow:0 0 0 rgba(181,255,57,0)}to{text-shadow:0 0 30px rgba(181,255,57,.32)}}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+@keyframes sweep{to{transform:translateX(100%)}}
+
+.js-anim .reveal:not(.in){opacity:0}
+.reveal.in{animation:rise var(--dur-slow) var(--ease) backwards;animation-delay:calc(var(--i,0)*60ms)}
+.service-choice.selected{animation:pop var(--dur-med) var(--ease)}
+.field.invalid input,.field.invalid textarea,.field.invalid select{animation:shake .4s ease}
+.field.invalid .error-text,#serviceWarning{animation:errIn var(--dur-fast) ease}
+#orderFormBox:not(.hidden),#orderSummary:not(.hidden){animation:rise var(--dur-slow) var(--ease) backwards}
+main.lang-swap{animation:langIn .4s var(--ease)}
+
+/* ---------- Responsive ---------- */
+@media(hover:none){.btn:hover,.card:hover,.crew-card:hover,.acronym:hover{transform:none}}
+
+@media(max-width:1100px){
+#services .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;gap:40px;padding:48px 0 40px}
+.grid,#services .grid,.catalog-grid,.crew-grid,.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-grid{grid-template-columns:1fr}
+.service-select-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+html{scroll-padding-top:130px}
+header{padding-top:8px}
+.navbar{flex-wrap:wrap;gap:2px 10px;padding:4px 4px 2px 16px;border-radius:26px}
+.brand{order:1}
+.language-switcher{order:2;margin-left:auto}
+.nav{
+order:3;flex:1 0 100%;width:100%;justify-content:flex-start;
+-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);
+mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)
+}
+}
+@media(max-width:560px){
+.page{padding:28px 0 80px}
+.hero{padding:28px 0 32px}
+.grid,#services .grid,.catalog-grid,.crew-grid,.sk-grid{grid-template-columns:1fr}
+.service-select-grid{grid-template-columns:1fr}
+#orderForm{grid-template-columns:1fr}
+.form-box,.summary{padding:22px}
+.summary-row{grid-template-columns:1fr;gap:4px}
+.about-block{padding:24px}
+.about-block[style*="center"]{padding:44px 20px}
+.acronym-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.acronym{padding:14px 4px;border-radius:14px}
+.acronym strong{font-size:26px}
+.acronym span{font-size:10px}
+.crew-card{padding:26px;min-height:400px}
+.hero-box{padding:26px}
+.sk-box{height:300px}
+}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+.js-anim .reveal:not(.in){opacity:1}
+}
 </style>  </head>  <body>  <header>
 
-<div class="container navbar">    
-<a href="#" class="brand" onclick="showPage('home')">KRE<span class="brand-x">X</span>O</a>    <nav class="nav">  
-<button class="active" onclick="showPage('home')">Home</button>  
-<button onclick="showPage('services')">Services</button>  
-<button onclick="showPage('catalog')">Catalog</button>  
-<button onclick="showPage('order')">Order</button>  
-<button onclick="showPage('crew')">Crew</button>  
-<button onclick="showPage('about')">About Us</button>  
-</nav>  <div class="language-switcher">  
-<button class="active" onclick="setLanguage('id')">ID</button>  
-<button onclick="setLanguage('en')">EN</button>  
-<button onclick="setLanguage('zh')">中文</button>  
-</div>  </div>    
-</header>  <main>  <!-- HOME -->  <section id="home" class="page active">    
-<div class="container">  <div class="hero">    
-<div>    
-<div class="eyebrow">Global Digital Studio</div>    
-<h1>Ideas into <span>Visuals.</span><br>Creativity into Reality.</h1>    
-<p class="muted" style="max-width:600px;margin-top:20px">    
-KREXO transforms ideas into digital experiences through creativity,    
-technology and innovative solutions.    
-</p>    
-<div class="hero-buttons">    
-<button class="btn btn-primary" onclick="showPage('order')">Start a Project ↗</button>    
-<button class="btn btn-secondary" onclick="showPage('catalog')">Explore Catalog</button>    
-</div>    
-</div>  <div class="hero-box">    
-<div class="eyebrow">KREXO</div>    
-<div class="big">K/X/O</div>    
-<h3>Design. Video. Programming.</h3>    
-<p class="muted">Creativity meets engineering.</p>    
-<div class="stats">    
-<div class="stat"><strong>CREATIVE</strong><span class="small">Visuals</span></div>    
-<div class="stat"><strong>TECH</strong><span class="small">Engineering</span></div>    
-<div class="stat"><strong>BUSINESS</strong><span class="small">Growth</span></div>    
-</div>    
-</div>    
-</div>  <div class="section-head">    
-<div class="eyebrow">Our Expertise</div>    
-<h2>What We <span class="green">Create</span></h2>    
-</div>  <div class="grid">    
-<div class="card">    
-<div class="card-icon">✦</div>    
-<h3>Graphic Design</h3>    
-<p>Visual communication, branding, posters and digital design.</p>    
-<button class="btn btn-secondary" onclick="showPage('services')">Discover</button>    
-</div>    
-<div class="card">    
-<div class="card-icon">▶</div>    
-<h3>Video Editing</h3>    
-<p>Editing, storytelling, motion and visual effects.</p>    
-<button class="btn btn-secondary" onclick="showPage('services')">Discover</button>    
-</div>    
-<div class="card">    
-<div class="card-icon">⌘</div>    
-<h3>Programming</h3>    
-<p>Software, applications and digital engineering.</p>    
-<button class="btn btn-secondary" onclick="showPage('services')">Discover</button>    
-</div>    
-</div>  <div class="about-block" style="text-align:center">    
-<div class="eyebrow">Our Philosophy</div>    
-<h2>Kreativitas. Rekayasa.<br>Explorasi. Xperience. Originalitas.</h2>    
-<p class="green">Innovate Without Limits.</p>    
-<button class="btn btn-primary" onclick="showPage('about')">Discover KREXO</button>    
-</div>  </div>    
-</section>  <!-- SERVICES -->  <section id="services" class="page">    
-<div class="container">    
-<div class="section-head">    
-<div class="eyebrow">Our Capabilities</div>    
-<h2>Our <span class="green">Services</span></h2>    
-<p class="muted">Digital solutions built around ideas, creativity and technology.</p>    
-</div>  <div class="grid">  <div class="card">    
-<div class="card-icon">⌘</div><span class="tag">Programming</span>    
-<h3>Everyday Programs</h3>    
-<p>Program and software solutions for everyday needs.</p>    
-<div class="price">Rp150K+</div>    
-<button class="btn btn-primary" onclick="orderService('daily')">Order</button>    
-</div>  <div class="card">    
-<div class="card-icon">⌘</div><span class="tag">Programming</span>    
-<h3>Business Programs</h3>    
-<p>Software solutions designed for business workflows.</p>    
-<div class="price">Rp300K+</div>    
-<button class="btn btn-primary" onclick="orderService('business')">Order</button>    
-</div>  <div class="card">    
-<div class="card-icon">◈</div><span class="tag">Programming</span>    
-<h3>Cyber Security</h3>    
-<p>Authorized security assessment and defensive security work.</p>    
-<div class="price">Rp180K–10Jt</div>    
-<button class="btn btn-primary" onclick="orderService('security')">Order</button>    
-</div>  <div class="card">    
-<div class="card-icon">▶</div><span class="tag">Video Editing</span>    
-<h3>Meme Editing</h3>    
-<p>Creative, entertaining and meme-style video editing.</p>    
-<div class="price">Rp10K–30K / min</div>    
-<button class="btn btn-primary" onclick="orderService('meme')">Order</button>    
-</div>  <div class="card">    
-<div class="card-icon">▶</div><span class="tag">Video Editing</span>    
-<h3>VFX Editing</h3>    
-<p>Visual effects, compositing and advanced video editing.</p>    
-<div class="price">Rp350K+ / min</div>    
-<button class="btn btn-primary" onclick="orderService('vfx')">Order</button>    
-</div>  <div class="card">    
-<div class="card-icon">✦</div><span class="tag">Graphic Design</span>    
-<h3>Infographic</h3>    
-<p>Information presented through clear visual communication.</p>    
-<div class="price">Rp10K–50K</div>    
-<button class="btn btn-primary" onclick="orderService('infographic')">Order</button>    
-</div>  <div class="card">    
-<div class="card-icon">✦</div><span class="tag">Graphic Design</span>    
-<h3>Poster Design</h3>    
-<p>Posters for events, promotions and visual communication.</p>    
-<div class="price">Rp10K–50K</div>    
-<button class="btn btn-primary" onclick="orderService('poster')">Order</button>    
-</div>  <div class="card">    
-<div class="card-icon">✦</div><span class="tag">Graphic Design</span>    
-<h3>PPT Design</h3>    
-<p>Presentation design with visual clarity and structure.</p>    
-<div class="price">Rp10K–30K / 2 slides</div>    
-<button class="btn btn-primary" onclick="orderService('ppt')">Order</button>    
-</div>  </div>    
-</div>    
-</section>  <!-- CATALOG -->  <section id="catalog" class="page">    
-<div class="container">    
-<div class="section-head">    
-<div class="eyebrow">Portfolio & Pricing</div>    
-<h2>Service <span class="green">Catalog</span></h2>    
-<p class="muted">Explore our services, preview media and start your project.</p>    
-</div>  <div class="filter-row">    
-<button class="filter active" onclick="filterCatalog('all',this)">All</button>    
-<button class="filter" onclick="filterCatalog('graphic',this)">Graphic Design</button>    
-<button class="filter" onclick="filterCatalog('video',this)">Video Editing</button>    
-<button class="filter" onclick="filterCatalog('programming',this)">Programming</button>    
-</div>  <div id="catalogGrid" class="catalog-grid"></div>    
-</div>    
-</section>  <!-- ORDER -->  <section id="order" class="page">    
-<div class="container" style="max-width:850px">    
-<div class="section-head">    
-<div class="eyebrow">Let's Work Together</div>    
-<h2>Start Your <span class="green">Project</span></h2>    
-<p class="muted">Fill in the information below to submit your order request.</p>    
-</div>  <div id="orderFormBox" class="form-box">    
-<form id="orderForm" novalidate>  <div class="field" id="field-name">    
-<label for="customerName">Customer Name *</label>    
-<input id="customerName" placeholder="Masukkan nama Anda">    
-<div class="error-text">Nama wajib diisi.</div>    
-</div>  <div class="field" id="field-phone">    
-<label for="customerPhone">WhatsApp Number *</label>    
-<input id="customerPhone" type="tel" placeholder="Contoh: 628123456789">    
-<div class="error-text">Nomor WhatsApp wajib diisi.</div>    
-</div>  <div class="field" id="field-services">    
-<label>Select Services * (You may select multiple)</label>    
-<div class="service-select-grid" id="orderServices"></div>    
-<div id="serviceWarning">Pilih minimal satu layanan.</div>    
-</div>  <div class="field" id="field-details">    
-<label for="orderDetails">Order Details *</label>    
-<textarea id="orderDetails" placeholder="Jelaskan kebutuhan, konsep, spesifikasi atau hal yang perlu kami ketahui."></textarea>    
-<div class="error-text">Detail pesanan wajib diisi.</div>    
-</div>  <div class="field">    
-<label for="targetDate">Target Date / Deadline (Optional)</label>    
-<input type="date" id="targetDate">    
-</div>  <div class="field">    
-<label for="referenceLink">Reference Link(s) (Optional)</label>    
-<textarea id="referenceLink" placeholder="Link Google Drive, referensi desain, video, atau website."></textarea>    
-</div>  <div class="notice">    
-Final pricing and project details will be confirmed by the relevant KREXO team before work begins. Please provide reference links instead of uploading files here.    
-</div>  <button type="button" class="btn btn-primary" style="width:100%" onclick="reviewOrder()">Review Order →</button>  </form>    
-</div>  <div id="orderSummary" class="summary hidden">    
-<div class="eyebrow">Order Summary</div>    
-<h2 style="font-size:26px">Review Your <span class="green">Request</span></h2>  <div class="summary-row">    
-<div class="summary-label">Customer</div>    
-<div id="sumName" class="summary-value"></div>    
-</div>    
-<div class="summary-row">    
-<div class="summary-label">WhatsApp</div>    
-<div id="sumPhone" class="summary-value"></div>    
-</div>    
-<div class="summary-row">    
-<div class="summary-label">Services</div>    
-<div id="sumServices" class="summary-services"></div>    
-</div>    
-<div class="summary-row">    
-<div class="summary-label">Order Details</div>    
-<div id="sumDetails" class="summary-value"></div>    
-</div>    
-<div class="summary-row">    
-<div class="summary-label">Target Date</div>    
-<div id="sumDate" class="summary-value"></div>    
-</div>    
-<div class="summary-row">    
-<div class="summary-label">References</div>    
-<div id="sumReference" class="summary-value"></div>    
-</div>  <div class="notice">    
-Review your details before sending. The relevant KREXO admin will contact you to confirm the project.    
-</div>  <div class="summary-buttons">    
-<button class="btn btn-secondary" onclick="editOrder()">← Edit Order</button>    
-<button class="btn btn-primary" onclick="confirmOrder()">Confirm & Send to WhatsApp ↗</button>    
-</div>    
-</div>    
-</div>    
-</section>  <!-- CREW -->  <section id="crew" class="page">    
-<div class="container">  <div class="section-head">    
-<div class="eyebrow">The People Behind KREXO</div>    
-<h2>Meet Our <span class="green">Crew.</span></h2>    
-<p class="muted">The creative minds behind every KREXO project.</p>    
-</div>  <div id="crewGrid" class="crew-grid"></div>  </div>    
-</section>  <!-- ABOUT -->  <section id="about" class="page">    
-<div class="container">  <div class="section-head">    
-<div class="eyebrow">Company Profile</div>    
-<h2>About <span class="green">KREXO</span></h2>    
-<p class="muted">Master Blueprint & Company Profile — Version 1.0 / 2026</p>    
-</div>  <div class="about-block">    
-<div class="eyebrow">01 — Company Identity</div>    
-<h2>KREXO</h2>    
-<p><strong>Organization Type:</strong> Global Digital Studio</p>    
-<p><strong>Core Identity:</strong> Digital Creative, Engineering & Business</p>    
-<p><strong>Working Languages:</strong> Indonesian, English, Chinese</p>    
-<p><strong>Proposed Tagline:</strong> <span class="green">Innovate Without Limits.</span></p>  <div class="acronym-grid" style="margin-top:25px">    
-<div class="acronym"><strong>K</strong><span>Kreativitas</span></div>    
-<div class="acronym"><strong>R</strong><span>Rekayasa</span></div>    
-<div class="acronym"><strong>E</strong><span>Explorasi</span></div>    
-<div class="acronym"><strong>X</strong><span>Xperience</span></div>    
-<div class="acronym"><strong>O</strong><span>Originalitas</span></div>    
-</div>    
-</div>  <div class="about-block">    
-<div class="eyebrow">02 — Vision</div>    
-<h3>Our Vision</h3>    
-<p>“To become a globally recognized digital studio that develops creative solutions, advanced technology, and innovative digital products.”</p>    
-</div>  <div class="about-block">    
-<div class="eyebrow">03 — Mission</div>    
-<h3>Our Mission</h3>    
-<ul>    
-<li>Deliver high-quality digital services.</li>    
-<li>Develop innovative software and technology.</li>    
-<li>Explore cybersecurity and responsible technological research.</li>    
-<li>Create original visual and digital experiences.</li>    
-<li>Build sustainable business opportunities.</li>    
-<li>Establish international collaborations.</li>    
-</ul>    
-</div>  <div class="about-block">    
-<div class="eyebrow">04 — Core Divisions</div>    
-<h3>Our Divisions</h3>    
-<div class="about-grid">  <div class="division">    
-<h4>A. Technology Division</h4>    
-<p class="small">Programming, Engineering & Cybersecurity</p>    
-<ul>    
-<li>Software Engineering</li>    
-<li>Web Development</li>    
-<li>Application Development</li>    
-<li>Game Development</li>    
-<li>Cybersecurity Research</li>    
-<li>Ethical Hacking</li>    
-<li>Penetration Testing with authorization</li>    
-<li>Artificial Intelligence</li>    
-<li>Blockchain Development</li>    
-</ul>    
-</div>  <div class="division">    
-<h4>B. Creative Division</h4>    
-<p class="small">Design, Visual Communication & Digital Media</p>    
-<ul>    
-<li>Graphic Design</li>    
-<li>Visual Identity & Branding</li>    
-<li>UI/UX Design</li>    
-<li>Digital Photography</li>    
-<li>Videography</li>    
-<li>Video Editing</li>    
-<li>Motion Graphics</li>    
-<li>Digital Illustration</li>    
-<li>3D Design</li>    
-</ul>    
-</div>  <div class="division">    
-<h4>C. Business Division</h4>    
-<p class="small">Marketing, Management & Business Development</p>    
-<ul>    
-<li>Digital Marketing</li>    
-<li>Social Media Management</li>    
-<li>Search Engine Optimization</li>    
-<li>Market Research</li>    
-<li>Advertising</li>    
-<li>Business Strategy</li>    
-<li>Client Relations</li>    
-<li>Business Development</li>    
-<li>Product Strategy</li>    
-</ul>    
-</div>  </div>    
-</div>  <div class="about-block">    
-<div class="eyebrow">05 — Business Model</div>    
-<h3>Business Model</h3>    
-<div class="about-grid">  <div class="division">    
-<h4>Service-Based Business</h4>    
-<ul>    
-<li>Digital services for individual clients.</li>    
-<li>Business and organizational projects.</li>    
-<li>Website and software development.</li>    
-<li>Design and marketing services.</li>    
-<li>Authorized cybersecurity assessments.</li>    
-</ul>    
-</div>  <div class="division">    
-<h4>Product-Based Business</h4>    
-<ul>    
-<li>Proprietary software.</li>    
-<li>Digital applications.</li>    
-<li>Games and interactive products.</li>    
-<li>Blockchain experiments.</li>    
-<li>Artificial intelligence projects.</li>    
-<li>Future KREXO digital products.</li>    
-</ul>    
-</div>  </div>    
-</div>  <div class="about-block">    
-<div class="eyebrow">06 — Organizational Structure</div>    
-<h3>Organizational Structure</h3>    
-<div class="about-grid">  <div class="division">    
-<h4>Executive Management</h4>    
-<ul>    
-<li>Founder</li>    
-<li>CEO</li>    
-<li>Executive Management</li>    
-</ul>    
-</div>  <div class="division">    
-<h4>Technology Division</h4>    
-<ul>    
-<li>Head of Technology</li>    
-<li>Software Development Team</li>    
-<li>Cybersecurity Team</li>    
-<li>Research & Development Team</li>    
-</ul>    
-</div>  <div class="division">    
-<h4>Creative Division</h4>    
-<ul>    
-<li>Head of Creative</li>    
-<li>Graphic Design Team</li>    
-<li>Photography & Videography Team</li>    
-<li>UI/UX & Multimedia Team</li>    
-</ul>    
-</div>  <div class="division">    
-<h4>Business Division</h4>    
-<ul>    
-<li>Head of Business</li>    
-<li>Marketing Team</li>    
-<li>Business Development Team</li>    
-<li>Client Relations Team</li>    
-</ul>    
-</div>  </div>    
-<div class="notice">    
-Positions and personnel will be assigned according to team agreements and actual capabilities.    
-</div>    
-</div>  <div class="about-block">    
-<div class="eyebrow">07 — Working Principles</div>    
-<h3>Working Principles</h3>    
-<ul>    
-<li>Every member has a primary division.</li>    
-<li>Members may collaborate across divisions.</li>    
-<li>Projects have assigned responsibilities.</li>    
-<li>Quality and professionalism are prioritized.</li>    
-<li>Client information must be protected.</li>    
-<li>Security testing requires authorization.</li>    
-<li>Important decisions are documented.</li>    
-<li>Every member contributes to the development of KREXO.</li>    
-</ul>    
-</div>  <div class="about-block">    
-<div class="eyebrow">08 — International Identity</div>    
-<h3>International Communication</h3>    
-<div class="about-grid">    
-<div class="division">    
-<h4>Bahasa Indonesia</h4>    
-<p>Indonesian market.</p>    
-</div>    
-<div class="division">    
-<h4>English</h4>    
-<p>International communication.</p>    
-</div>    
-<div class="division">    
-<h4>Simplified Chinese</h4>    
-<p>Chinese-speaking market.</p>    
-</div>    
-</div>    
-<div class="notice">    
-All official translations should preserve the same meaning and brand identity.    
-</div>    
-</div>  <div class="about-block">    
-<div class="eyebrow">09 — Future Development</div>    
-<h3>Future Development</h3>    
-<div class="about-grid">    
-<div class="division"><h4>Artificial Intelligence</h4></div>    
-<div class="division"><h4>Cybersecurity</h4></div>    
-<div class="division"><h4>Blockchain</h4></div>    
-<div class="division"><h4>Digital Currency Research</h4></div>    
-<div class="division"><h4>Software Engineering</h4></div>    
-<div class="division"><h4>Digital Infrastructure</h4></div>    
-</div>    
-<div class="notice">    
-These are future development opportunities, not claims of existing products or services.    
-</div>    
-</div>  <div class="about-block" style="text-align:center">    
-<div class="eyebrow">10 — Core Philosophy</div>    
-<h2>Kreativitas.<br>Rekayasa.<br>Explorasi.<br>Xperience.<br>Originalitas.</h2>    
-<p>“KREXO aims to transform ideas into meaningful digital experiences and technological solutions.”</p>    
-<h3 class="green" style="margin-top:20px">KREXO — Innovate Without Limits.</h3>    
-</div>  </div>    
-</section>  </main>  <footer>    
-<div class="container">    
-<div class="brand">KRE<span class="brand-x">X</span>O</div>    
-<p>Digital Creative · Engineering · Business</p>    
-<p class="small">© 2026 KREXO. All rights reserved.</p>    
-</div>    
-</footer>  <!-- PREVIEW MODAL -->  <div class="modal" id="mediaModal" onclick="closePreview(event)">    
-<div class="modal-content">    
-<div class="modal-top">    
-<h3 id="previewTitle">Preview</h3>    
-<button class="modal-close" onclick="closePreview()">Close ✕</button>    
-</div>    
-<div id="previewMedia"></div>    
-</div>    
-</div>        
+<div class="container navbar">
+<a href="#home" class="brand" onclick="showPage('home');return false;">KRE<span class="brand-x">X</span>O</a>    <nav class="nav" aria-label="Main">
+<button class="active" onclick="showPage('home')">Home</button>
+<button onclick="showPage('services')">Services</button>
+<button onclick="showPage('catalog')">Catalog</button>
+<button onclick="showPage('order')">Order</button>
+<button onclick="showPage('crew')">Crew</button>
+<button onclick="showPage('about')">About Us</button>
+</nav>  <div class="language-switcher" role="group" aria-label="Language">
+<button class="active" onclick="setLanguage('id')">ID</button>
+<button onclick="setLanguage('en')">EN</button>
+<button onclick="setLanguage('zh')">中文</button>
+</div>  </div>
+</header>  <div id="bootSkeleton" class="skeleton-screen" role="status">
+<span class="sr-only">Memuat… / Loading…</span>
+<div class="container sk-wrap" aria-hidden="true">
 
-  
+<div class="sk-home">
+<div class="hero">
+<div>
+<div class="sk sk-eyebrow"></div>
+<div class="sk sk-h1"></div>
+<div class="sk sk-h1 sk-w80"></div>
+<div class="sk sk-h1 sk-w60"></div>
+<div class="sk sk-line"></div>
+<div class="sk sk-line sk-w70"></div>
+<div class="sk-row"><div class="sk sk-btn"></div><div class="sk sk-btn sk-btn2"></div></div>
+</div>
+<div class="sk sk-box"></div>
+</div>
+<div class="sk-grid"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
+</div>
+
+<div class="sk-page">
+<div class="sk sk-eyebrow"></div>
+<div class="sk sk-title"></div>
+<div class="sk sk-sub"></div>
+<div class="sk-grid">
+<div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div>
+<div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div>
+</div>
+</div>
+
+</div>
+</div>
+<main>  <!-- HOME -->  <section id="home" class="page active">
+<div class="container">  <div class="hero">
+<div>
+<div class="eyebrow">Global Digital Studio</div>
+<h1>Ideas into <span>Visuals.</span><br>Creativity into Reality.</h1>
+<p class="muted" style="max-width:600px;margin-top:20px">
+KREXO transforms ideas into digital experiences through creativity,
+technology and innovative solutions.
+</p>
+<div class="hero-buttons">
+<button class="btn btn-primary" onclick="showPage('order')">Start a Project ↗</button>
+<button class="btn btn-secondary" onclick="showPage('catalog')">Explore Catalog</button>
+</div>
+</div>  <div class="hero-box">
+<div class="eyebrow">KREXO</div>
+<div class="big">K/X/O</div>
+<h3>Design. Video. Programming.</h3>
+<p class="muted">Creativity meets engineering.</p>
+<div class="stats">
+<div class="stat"><strong>CREATIVE</strong><span class="small">Visuals</span></div>
+<div class="stat"><strong>TECH</strong><span class="small">Engineering</span></div>
+<div class="stat"><strong>BUSINESS</strong><span class="small">Growth</span></div>
+</div>
+</div>
+</div>  <div class="section-head">
+<div class="eyebrow">Our Expertise</div>
+<h2>What We <span class="green">Create</span></h2>
+</div>  <div class="grid">
+<div class="card">
+<div class="card-icon">✦</div>
+<h3>Graphic Design</h3>
+<p>Visual communication, branding, posters and digital design.</p>
+<button class="btn btn-secondary" onclick="showPage('services')">Discover</button>
+</div>
+<div class="card">
+<div class="card-icon">▶</div>
+<h3>Video Editing</h3>
+<p>Editing, storytelling, motion and visual effects.</p>
+<button class="btn btn-secondary" onclick="showPage('services')">Discover</button>
+</div>
+<div class="card">
+<div class="card-icon">⌘</div>
+<h3>Programming</h3>
+<p>Software, applications and digital engineering.</p>
+<button class="btn btn-secondary" onclick="showPage('services')">Discover</button>
+</div>
+</div>  <div class="about-block" style="text-align:center">
+<div class="eyebrow">Our Philosophy</div>
+<h2>Kreativitas. Rekayasa.<br>Explorasi. Xperience. Originalitas.</h2>
+<p class="green">Innovate Without Limits.</p>
+<button class="btn btn-primary" onclick="showPage('about')">Discover KREXO</button>
+</div>  </div>
+</section>  <!-- SERVICES -->  <section id="services" class="page">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Our Capabilities</div>
+<h2>Our <span class="green">Services</span></h2>
+<p class="muted">Digital solutions built around ideas, creativity and technology.</p>
+</div>  <div class="grid">  <div class="card">
+<div class="card-icon">⌘</div><span class="tag">Programming</span>
+<h3>Everyday Programs</h3>
+<p>Program and software solutions for everyday needs.</p>
+<div class="price" data-service="daily"></div>
+<button class="btn btn-primary" onclick="orderService('daily')">Order</button>
+</div>  <div class="card">
+<div class="card-icon">⌘</div><span class="tag">Programming</span>
+<h3>Business Programs</h3>
+<p>Software solutions designed for business workflows.</p>
+<div class="price" data-service="business"></div>
+<button class="btn btn-primary" onclick="orderService('business')">Order</button>
+</div>  <div class="card">
+<div class="card-icon">◈</div><span class="tag">Programming</span>
+<h3>Cyber Security</h3>
+<p>Authorized security assessment and defensive security work.</p>
+<div class="price" data-service="security"></div>
+<button class="btn btn-primary" onclick="orderService('security')">Order</button>
+</div>  <div class="card">
+<div class="card-icon">▶</div><span class="tag">Video Editing</span>
+<h3>Meme Editing</h3>
+<p>Creative, entertaining and meme-style video editing.</p>
+<div class="price" data-service="meme"></div>
+<button class="btn btn-primary" onclick="orderService('meme')">Order</button>
+</div>  <div class="card">
+<div class="card-icon">▶</div><span class="tag">Video Editing</span>
+<h3>VFX Editing</h3>
+<p>Visual effects, compositing and advanced video editing.</p>
+<div class="price" data-service="vfx"></div>
+<button class="btn btn-primary" onclick="orderService('vfx')">Order</button>
+</div>  <div class="card">
+<div class="card-icon">✦</div><span class="tag">Graphic Design</span>
+<h3>Infographic</h3>
+<p>Information presented through clear visual communication.</p>
+<div class="price" data-service="infographic"></div>
+<button class="btn btn-primary" onclick="orderService('infographic')">Order</button>
+</div>  <div class="card">
+<div class="card-icon">✦</div><span class="tag">Graphic Design</span>
+<h3>Poster Design</h3>
+<p>Posters for events, promotions and visual communication.</p>
+<div class="price" data-service="poster"></div>
+<button class="btn btn-primary" onclick="orderService('poster')">Order</button>
+</div>  <div class="card">
+<div class="card-icon">✦</div><span class="tag">Graphic Design</span>
+<h3>PPT Design</h3>
+<p>Presentation design with visual clarity and structure.</p>
+<div class="price" data-service="ppt"></div>
+<button class="btn btn-primary" onclick="orderService('ppt')">Order</button>
+</div>  </div>
+</div>
+</section>  <!-- CATALOG -->  <section id="catalog" class="page">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Portfolio & Pricing</div>
+<h2>Service <span class="green">Catalog</span></h2>
+<p class="muted">Explore our services, preview media and start your project.</p>
+</div>  <div class="filter-row">
+<button class="filter active" onclick="filterCatalog('all',this)">All</button>
+<button class="filter" onclick="filterCatalog('graphic',this)">Graphic Design</button>
+<button class="filter" onclick="filterCatalog('video',this)">Video Editing</button>
+<button class="filter" onclick="filterCatalog('programming',this)">Programming</button>
+</div>  <div id="catalogGrid" class="catalog-grid"></div>
+</div>
+</section>  <!-- ORDER -->  <section id="order" class="page">
+<div class="container" style="max-width:850px">
+<div class="section-head">
+<div class="eyebrow">Let's Work Together</div>
+<h2>Start Your <span class="green">Project</span></h2>
+<p class="muted">Fill in the information below to submit your order request.</p>
+</div>  <div id="orderFormBox" class="form-box">
+<form id="orderForm" novalidate>  <div class="field" id="field-name">
+<label for="customerName">Customer Name *</label>
+<input id="customerName" placeholder="Masukkan nama Anda">
+<div class="error-text">Nama wajib diisi.</div>
+</div>  <div class="field" id="field-phone">
+<label for="customerPhone">WhatsApp Number *</label>
+<input id="customerPhone" type="tel" placeholder="Contoh: 628123456789">
+<div class="error-text">Nomor WhatsApp wajib diisi.</div>
+</div>  <div class="field" id="field-services">
+<label>Select Services * (You may select multiple)</label>
+<div class="service-select-grid" id="orderServices"></div>
+<div id="serviceWarning" role="alert">Pilih minimal satu layanan.</div>
+</div>  <div class="field" id="field-details">
+<label for="orderDetails">Order Details *</label>
+<textarea id="orderDetails" placeholder="Jelaskan kebutuhan, konsep, spesifikasi atau hal yang perlu kami ketahui."></textarea>
+<div class="error-text">Detail pesanan wajib diisi.</div>
+</div>  <div class="field">
+<label for="targetDate">Target Date / Deadline (Optional)</label>
+<input type="date" id="targetDate">
+</div>  <div class="field">
+<label for="referenceLink">Reference Link(s) (Optional)</label>
+<textarea id="referenceLink" placeholder="Link Google Drive, referensi desain, video, atau website."></textarea>
+</div>  <div class="notice">
+Final pricing and project details will be confirmed by the relevant KREXO team before work begins. Please provide reference links instead of uploading files here.
+</div>  <button type="button" class="btn btn-primary" style="width:100%" onclick="reviewOrder()">Review Order →</button>  </form>
+</div>  <div id="orderSummary" class="summary hidden">
+<div class="eyebrow">Order Summary</div>
+<h2 style="font-size:26px">Review Your <span class="green">Request</span></h2>  <div class="summary-row">
+<div class="summary-label">Customer</div>
+<div id="sumName" class="summary-value"></div>
+</div>
+<div class="summary-row">
+<div class="summary-label">WhatsApp</div>
+<div id="sumPhone" class="summary-value"></div>
+</div>
+<div class="summary-row">
+<div class="summary-label">Services</div>
+<div id="sumServices" class="summary-services"></div>
+</div>
+<div class="summary-row">
+<div class="summary-label">Order Details</div>
+<div id="sumDetails" class="summary-value"></div>
+</div>
+<div class="summary-row">
+<div class="summary-label">Target Date</div>
+<div id="sumDate" class="summary-value"></div>
+</div>
+<div class="summary-row">
+<div class="summary-label">References</div>
+<div id="sumReference" class="summary-value"></div>
+</div>  <div class="notice">
+Review your details before sending. The relevant KREXO admin will contact you to confirm the project.
+</div>  <div class="summary-buttons">
+<button class="btn btn-secondary" onclick="editOrder()">← Edit Order</button>
+<button class="btn btn-primary" onclick="confirmOrder()">Confirm & Send to WhatsApp ↗</button>
+</div>
+</div>
+</div>
+</section>  <!-- CREW -->  <section id="crew" class="page">
+<div class="container">  <div class="section-head">
+<div class="eyebrow">The People Behind KREXO</div>
+<h2>Meet Our <span class="green">Crew.</span></h2>
+<p class="muted">The creative minds behind every KREXO project.</p>
+</div>  <div id="crewGrid" class="crew-grid"></div>  </div>
+</section>  <!-- ABOUT -->  <section id="about" class="page">
+<div class="container">  <div class="section-head">
+<div class="eyebrow">Company Profile</div>
+<h2>About <span class="green">KREXO</span></h2>
+<p class="muted">Master Blueprint & Company Profile — Version 1.0 / 2026</p>
+</div>  <div class="about-block">
+<div class="eyebrow">01 — Company Identity</div>
+<h2>KREXO</h2>
+<p><strong>Organization Type:</strong> Global Digital Studio</p>
+<p><strong>Core Identity:</strong> Digital Creative, Engineering & Business</p>
+<p><strong>Working Languages:</strong> Indonesian, English, Chinese</p>
+<p><strong>Proposed Tagline:</strong> <span class="green">Innovate Without Limits.</span></p>  <div class="acronym-grid" style="margin-top:25px">
+<div class="acronym"><strong>K</strong><span>Kreativitas</span></div>
+<div class="acronym"><strong>R</strong><span>Rekayasa</span></div>
+<div class="acronym"><strong>E</strong><span>Explorasi</span></div>
+<div class="acronym"><strong>X</strong><span>Xperience</span></div>
+<div class="acronym"><strong>O</strong><span>Originalitas</span></div>
+</div>
+</div>  <div class="about-block">
+<div class="eyebrow">02 — Vision</div>
+<h3>Our Vision</h3>
+<p>“To become a globally recognized digital studio that develops creative solutions, advanced technology, and innovative digital products.”</p>
+</div>  <div class="about-block">
+<div class="eyebrow">03 — Mission</div>
+<h3>Our Mission</h3>
+<ul>
+<li>Deliver high-quality digital services.</li>
+<li>Develop innovative software and technology.</li>
+<li>Explore cybersecurity and responsible technological research.</li>
+<li>Create original visual and digital experiences.</li>
+<li>Build sustainable business opportunities.</li>
+<li>Establish international collaborations.</li>
+</ul>
+</div>  <div class="about-block">
+<div class="eyebrow">04 — Core Divisions</div>
+<h3>Our Divisions</h3>
+<div class="about-grid">  <div class="division">
+<h4>A. Technology Division</h4>
+<p class="small">Programming, Engineering & Cybersecurity</p>
+<ul>
+<li>Software Engineering</li>
+<li>Web Development</li>
+<li>Application Development</li>
+<li>Game Development</li>
+<li>Cybersecurity Research</li>
+<li>Ethical Hacking</li>
+<li>Penetration Testing with authorization</li>
+<li>Artificial Intelligence</li>
+<li>Blockchain Development</li>
+</ul>
+</div>  <div class="division">
+<h4>B. Creative Division</h4>
+<p class="small">Design, Visual Communication & Digital Media</p>
+<ul>
+<li>Graphic Design</li>
+<li>Visual Identity & Branding</li>
+<li>UI/UX Design</li>
+<li>Digital Photography</li>
+<li>Videography</li>
+<li>Video Editing</li>
+<li>Motion Graphics</li>
+<li>Digital Illustration</li>
+<li>3D Design</li>
+</ul>
+</div>  <div class="division">
+<h4>C. Business Division</h4>
+<p class="small">Marketing, Management & Business Development</p>
+<ul>
+<li>Digital Marketing</li>
+<li>Social Media Management</li>
+<li>Search Engine Optimization</li>
+<li>Market Research</li>
+<li>Advertising</li>
+<li>Business Strategy</li>
+<li>Client Relations</li>
+<li>Business Development</li>
+<li>Product Strategy</li>
+</ul>
+</div>  </div>
+</div>  <div class="about-block">
+<div class="eyebrow">05 — Business Model</div>
+<h3>Business Model</h3>
+<div class="about-grid">  <div class="division">
+<h4>Service-Based Business</h4>
+<ul>
+<li>Digital services for individual clients.</li>
+<li>Business and organizational projects.</li>
+<li>Website and software development.</li>
+<li>Design and marketing services.</li>
+<li>Authorized cybersecurity assessments.</li>
+</ul>
+</div>  <div class="division">
+<h4>Product-Based Business</h4>
+<ul>
+<li>Proprietary software.</li>
+<li>Digital applications.</li>
+<li>Games and interactive products.</li>
+<li>Blockchain experiments.</li>
+<li>Artificial intelligence projects.</li>
+<li>Future KREXO digital products.</li>
+</ul>
+</div>  </div>
+</div>  <div class="about-block">
+<div class="eyebrow">06 — Organizational Structure</div>
+<h3>Organizational Structure</h3>
+<div class="about-grid">  <div class="division">
+<h4>Executive Management</h4>
+<ul>
+<li>Founder</li>
+<li>CEO</li>
+<li>Executive Management</li>
+</ul>
+</div>  <div class="division">
+<h4>Technology Division</h4>
+<ul>
+<li>Head of Technology</li>
+<li>Software Development Team</li>
+<li>Cybersecurity Team</li>
+<li>Research & Development Team</li>
+</ul>
+</div>  <div class="division">
+<h4>Creative Division</h4>
+<ul>
+<li>Head of Creative</li>
+<li>Graphic Design Team</li>
+<li>Photography & Videography Team</li>
+<li>UI/UX & Multimedia Team</li>
+</ul>
+</div>  <div class="division">
+<h4>Business Division</h4>
+<ul>
+<li>Head of Business</li>
+<li>Marketing Team</li>
+<li>Business Development Team</li>
+<li>Client Relations Team</li>
+</ul>
+</div>  </div>
+<div class="notice">
+Positions and personnel will be assigned according to team agreements and actual capabilities.
+</div>
+</div>  <div class="about-block">
+<div class="eyebrow">07 — Working Principles</div>
+<h3>Working Principles</h3>
+<ul>
+<li>Every member has a primary division.</li>
+<li>Members may collaborate across divisions.</li>
+<li>Projects have assigned responsibilities.</li>
+<li>Quality and professionalism are prioritized.</li>
+<li>Client information must be protected.</li>
+<li>Security testing requires authorization.</li>
+<li>Important decisions are documented.</li>
+<li>Every member contributes to the development of KREXO.</li>
+</ul>
+</div>  <div class="about-block">
+<div class="eyebrow">08 — International Identity</div>
+<h3>International Communication</h3>
+<div class="about-grid">
+<div class="division">
+<h4>Bahasa Indonesia</h4>
+<p>Indonesian market.</p>
+</div>
+<div class="division">
+<h4>English</h4>
+<p>International communication.</p>
+</div>
+<div class="division">
+<h4>Simplified Chinese</h4>
+<p>Chinese-speaking market.</p>
+</div>
+</div>
+<div class="notice">
+All official translations should preserve the same meaning and brand identity.
+</div>
+</div>  <div class="about-block">
+<div class="eyebrow">09 — Future Development</div>
+<h3>Future Development</h3>
+<div class="about-grid">
+<div class="division"><h4>Artificial Intelligence</h4></div>
+<div class="division"><h4>Cybersecurity</h4></div>
+<div class="division"><h4>Blockchain</h4></div>
+<div class="division"><h4>Digital Currency Research</h4></div>
+<div class="division"><h4>Software Engineering</h4></div>
+<div class="division"><h4>Digital Infrastructure</h4></div>
+</div>
+<div class="notice">
+These are future development opportunities, not claims of existing products or services.
+</div>
+</div>  <div class="about-block" style="text-align:center">
+<div class="eyebrow">10 — Core Philosophy</div>
+<h2>Kreativitas.<br>Rekayasa.<br>Explorasi.<br>Xperience.<br>Originalitas.</h2>
+<p>“KREXO aims to transform ideas into meaningful digital experiences and technological solutions.”</p>
+<h3 class="green" style="margin-top:20px">KREXO — Innovate Without Limits.</h3>
+</div>  </div>
+</section>  </main>  <footer>
+<div class="container">
+<div class="brand">KRE<span class="brand-x">X</span>O</div>
+<p>Digital Creative · Engineering · Business</p>
+<p class="small">© 2026 KREXO. All rights reserved.</p>
+</div>
+</footer>  <!-- PREVIEW MODAL -->  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" onclick="closePreview(event)">
+<div class="modal-content">
+<div class="modal-top">
+<h3 id="previewTitle">Preview</h3>
+<button class="modal-close" id="modalClose" onclick="closePreview()">Close ✕</button>
+</div>
+<div id="previewMedia"></div>
+</div>
+</div>
+
+
 <script>
 /* =========================================================
    KREXO — SINGLE LANGUAGE ENGINE
@@ -732,14 +1026,14 @@ const CONFIG={
   zh:{central:"6281436119855"}
  },
  catalog:[
-  {id:"infographic",category:"graphic",division:"graphic",price:"Rp10K–50K",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=INFOGRAPHIC+PREVIEW"},
-  {id:"poster",category:"graphic",division:"graphic",price:"Rp10K–50K",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=POSTER+PREVIEW"},
-  {id:"ppt",category:"graphic",division:"graphic",price:"Rp10K–30K / 2 slides",mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=PRESENTATION+PREVIEW"},
-  {id:"meme",category:"video",division:"video",price:"Rp10K–30K / min",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
-  {id:"vfx",category:"video",division:"video",price:"Rp350K+ / min",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
-  {id:"daily",category:"programming",division:"programming",price:"Rp150K+",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
-  {id:"business",category:"programming",division:"programming",price:"Rp300K+",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
-  {id:"security",category:"programming",division:"programming",price:"Rp180K–10Jt",mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"}
+  {id:"infographic",category:"graphic",division:"graphic",p:{min:10000,max:50000},mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=INFOGRAPHIC+PREVIEW"},
+  {id:"poster",category:"graphic",division:"graphic",p:{min:10000,max:50000},mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=POSTER+PREVIEW"},
+  {id:"ppt",category:"graphic",division:"graphic",p:{min:10000,max:30000,unit:"slides2"},mediaType:"image",media:"https://placehold.co/900x600/111711/B5FF39?text=PRESENTATION+PREVIEW"},
+  {id:"meme",category:"video",division:"video",p:{min:10000,max:30000,unit:"min"},mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
+  {id:"vfx",category:"video",division:"video",p:{min:350000,plus:true,unit:"min"},mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
+  {id:"daily",category:"programming",division:"programming",p:{min:150000,plus:true},mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
+  {id:"business",category:"programming",division:"programming",p:{min:300000,plus:true},mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"},
+  {id:"security",category:"programming",division:"programming",p:{min:180000,max:10000000},mediaType:"video",media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"}
  ],
  crew:[
   {initials:"YT",name:"Yuvaka T.",role:"Founder & Head of Creative",description:"Mengembangkan konsep dan ide kreatif KREXO.",skills:"Design • Concept • Editing • Strategy",code:"KREXO / 001"},
@@ -1194,6 +1488,144 @@ function escapeHTML(value){
  .replace(/'/g,"&#39;");
 }
 
+/* =========================================================
+   CURRENCY — follows the language: ID → Rupiah, EN → US dollar, ZH → Yuan
+   Base prices are stored in IDR (CONFIG.catalog[].p). Rates update live
+   when the ExchangeRate-API open endpoint is reachable; otherwise the
+   reference rates below are used.
+   ========================================================= */
+
+const CURRENCY_BY_LANG={id:"IDR",en:"USD",zh:"CNY"};
+const FALLBACK_RATES={idrPerUsd:17900,cnyPerUsd:6.77};
+const RATES_CACHE_KEY="krexoRates";
+const RATES_MAX_AGE=12*60*60*1000;
+
+let rates={idrPerUsd:FALLBACK_RATES.idrPerUsd,cnyPerUsd:FALLBACK_RATES.cnyPerUsd,live:false};
+
+const UNIT_TEXT={
+ min:{id:"/ menit",en:"/ min",zh:"/ 分钟"},
+ slides2:{id:"/ 2 slide",en:"/ 2 slides",zh:"/ 2 页"}
+};
+
+function convertFromIDR(idr,cur){
+ if(cur==="IDR")return idr;
+ const usd=idr/rates.idrPerUsd;
+ return cur==="USD"?usd:usd*rates.cnyPerUsd;
+}
+
+function shortIDR(n){
+ return n>=1000000?(n/1000000)+"Jt":(n/1000)+"K";
+}
+
+function fmtMoney(value,cur){
+ const digits=value>=100?0:2;
+ return new Intl.NumberFormat(cur==="USD"?"en-US":"zh-CN",{
+  style:"currency",currency:cur,
+  minimumFractionDigits:digits,maximumFractionDigits:digits
+ }).format(value);
+}
+
+function formatPrice(item,cur){
+ cur=cur||CURRENCY_BY_LANG[currentLanguage]||"IDR";
+ const p=item.p;
+ let out;
+
+ if(cur==="IDR"){
+  out="Rp"+shortIDR(p.min)+(p.max?"–"+shortIDR(p.max):"");
+ }else{
+  out=fmtMoney(convertFromIDR(p.min,cur),cur)+
+   (p.max?"–"+fmtMoney(convertFromIDR(p.max,cur),cur):"");
+ }
+
+ if(p.plus)out+="+";
+ if(p.unit)out+=" "+UNIT_TEXT[p.unit][currentLanguage];
+ return out;
+}
+
+/* Prices that are written directly in the Services page HTML */
+function renderPrices(){
+ document.querySelectorAll(".price[data-service]").forEach(el=>{
+  const item=CONFIG.catalog.find(i=>i.id===el.dataset.service);
+  if(item)el.textContent=formatPrice(item);
+ });
+}
+
+/* "Approximate conversion" note under the Services / Catalog / Order headings */
+function renderCurrencyNote(){
+ const cur=CURRENCY_BY_LANG[currentLanguage];
+ const fmt=n=>new Intl.NumberFormat("en-US").format(Math.round(n));
+ const credit=rates.live
+  ?{en:' Rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>.',
+    zh:' 汇率来源：<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>。'}
+  :{en:" Reference rate.",zh:" 参考汇率。"};
+
+ let html="";
+ if(cur==="USD"){
+  html="Prices are approximate conversions from Indonesian Rupiah (1 USD ≈ Rp"+fmt(rates.idrPerUsd)+"). Final pricing is confirmed in IDR by the KREXO team."+credit.en;
+ }else if(cur==="CNY"){
+  html="价格为印尼盾的近似换算（1 人民币 ≈ "+fmt(rates.idrPerUsd/rates.cnyPerUsd)+" 印尼盾）。最终价格由 KREXO 团队以印尼盾确认。"+credit.zh;
+ }
+
+ document.querySelectorAll(".currency-note").forEach(el=>{
+  el.hidden=!html;
+  el.innerHTML=html;
+ });
+}
+
+/* Re-draw everything that shows a price (used when live rates arrive) */
+function refreshCurrencyUI(){
+ const ids=getSelectedServices().map(s=>s.id);
+ renderCatalog();
+ renderOrderServices(ids);
+ renderPrices();
+ renderCurrencyNote();
+
+ if(!document.getElementById("orderSummary").classList.contains("hidden")){
+  document.querySelectorAll("#sumServices .summary-service small").forEach((el,i)=>{
+   const item=getSelectedServices()[i];
+   if(item)el.textContent=categoryName(item.category)+" · "+formatPrice(item);
+  });
+ }
+}
+
+function setRatesLoading(on){
+ document.documentElement.classList.toggle("rates-loading",on);
+}
+
+function applyRates(idrPerUsd,cnyPerUsd){
+ rates={idrPerUsd,cnyPerUsd,live:true};
+ refreshCurrencyUI();
+}
+
+async function loadRates(){
+ try{
+  const c=JSON.parse(localStorage.getItem(RATES_CACHE_KEY)||"null");
+  if(c&&Date.now()-c.t<RATES_MAX_AGE&&c.idr>0&&c.cny>0){applyRates(c.idr,c.cny);return;}
+ }catch(e){}
+
+ setRatesLoading(true);
+ const cap=setTimeout(()=>setRatesLoading(false),1500);
+ try{
+  const ctl=new AbortController();
+  const timer=setTimeout(()=>ctl.abort(),6000);
+  const res=await fetch("https://open.er-api.com/v6/latest/USD",{signal:ctl.signal});
+  clearTimeout(timer);
+  if(!res.ok)throw new Error("rates http "+res.status);
+  const data=await res.json();
+  const idr=data&&data.rates&&data.rates.IDR;
+  const cny=data&&data.rates&&data.rates.CNY;
+  /* ignore nonsense values and keep the reference rates */
+  if(!(idr>5000&&idr<40000&&cny>3&&cny<15))throw new Error("rates out of range");
+  try{localStorage.setItem(RATES_CACHE_KEY,JSON.stringify({t:Date.now(),idr,cny}));}catch(e){}
+  applyRates(idr,cny);
+ }catch(e){
+  /* offline or blocked: the reference rates stay in place */
+ }finally{
+  clearTimeout(cap);
+  setRatesLoading(false);
+ }
+}
+
 function categoryName(cat){
  return categoryLabels[currentLanguage][cat]||cat;
 }
@@ -1241,6 +1673,9 @@ captureBaseline();
 
 /* FIX: supplemental translations for text nodes that were missed by the original dictionary. */
 const translationFix={
+ "Rp10K–30K / min":["Rp10K–30K / menit","Rp10K–30K / min","Rp10K–30K / 分钟"],
+ "Rp350K+ / min":["Rp350K+ / menit","Rp350K+ / min","Rp350K+ / 分钟"],
+ "Rp10K–30K / 2 slides":["Rp10K–30K / 2 slide","Rp10K–30K / 2 slides","Rp10K–30K / 2 页"],
  "KREXO transforms ideas into digital experiences through creativity,": [
   "KREXO mengubah ide menjadi pengalaman digital melalui kreativitas,",
   "KREXO transforms ideas into digital experiences through creativity,",
@@ -1346,12 +1781,17 @@ function setLanguage(language){
 
  const selectedIDs=getSelectedServices().map(s=>s.id);
  currentLanguage=language;
+ try{localStorage.setItem("krexoLang",language);}catch(e){}
+ document.documentElement.dataset.cur=CURRENCY_BY_LANG[language];
 
  document.querySelectorAll(".language-switcher button").forEach((btn,i)=>{
-  btn.classList.toggle("active",i==={id:0,en:1,zh:2}[language]);
+  const on=i==={id:0,en:1,zh:2}[language];
+  btn.classList.toggle("active",on);
+  btn.setAttribute("aria-pressed",on);
  });
 
  translateDOM();
+ swapAnimation();
  /* Directly set the complete copyright line to avoid text-node fragment translation. */
  const copyright=document.querySelector("footer .small");
  if(copyright){
@@ -1385,6 +1825,9 @@ function setLanguage(language){
  renderCatalog();
  renderOrderServices(selectedIDs);
  renderCrew();
+ refreshErrors();
+ renderPrices();
+ renderCurrencyNote();
 
  if(!document.getElementById("orderSummary").classList.contains("hidden")){
   reviewOrder();
@@ -1395,20 +1838,45 @@ function setLanguage(language){
    NAVIGATION
    ========================================================= */
 
-function showPage(id){
+const prefersReducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function showPage(id,opts){
+ const target=document.getElementById(id);
+ if(!target||!target.classList.contains("page"))id="home";
+
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".page:not(.active) .reveal.in").forEach(e=>e.classList.remove("in"));
+ observeReveals();
+ if(id==="catalog")scheduleMediaFailsafe();
 
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ const buttons=document.querySelectorAll(".nav button");
+ buttons.forEach(b=>{b.classList.remove("active");b.removeAttribute("aria-current");});
 
  const index={home:0,services:1,catalog:2,order:3,crew:4,about:5}[id];
 
  if(index!==undefined){
-  document.querySelectorAll(".nav button")[index].classList.add("active");
+  const btn=buttons[index];
+  btn.classList.add("active");
+  btn.setAttribute("aria-current","page");
+  /* keep the active tab visible in the scrollable nav */
+  const nav=btn.parentElement;
+  const left=btn.getBoundingClientRect().left-nav.getBoundingClientRect().left+nav.scrollLeft;
+  nav.scrollTo({left:left-(nav.clientWidth-btn.offsetWidth)/2,behavior:"auto"});
  }
 
- window.scrollTo({top:0,behavior:"smooth"});
+ /* Back / forward buttons and shareable #links */
+ if(!(opts&&opts.fromHistory)&&location.hash!=="#"+id){
+  try{history.pushState({page:id},"","#"+id);}catch(e){}
+ }
+
+ document.title=(id==="home"||!buttons[index])?"KREXO | Creative Digital Studio":"KREXO | "+buttons[index].textContent.trim();
+ window.scrollTo({top:0,behavior:prefersReducedMotion?"auto":"smooth"});
 }
+
+window.addEventListener("popstate",()=>{
+ showPage((location.hash||"#home").slice(1),{fromHistory:true});
+});
 
 /* =========================================================
    CATALOG
@@ -1423,20 +1891,20 @@ function renderCatalog(){
 
  grid.innerHTML=items.map(item=>{
   const mediaHTML=item.mediaType==="image"
-  ?`<img class="catalog-media" src="${escapeHTML(item.media)}" alt="${escapeHTML(translatedTitle(item))}" loading="lazy">`
-  :`<video class="catalog-media" muted playsinline preload="metadata" controls><source src="${escapeHTML(item.media)}"></video>`;
+  ?`<img class="catalog-media" src="${escapeHTML(item.media)}" alt="${escapeHTML(translatedTitle(item))}" loading="lazy" onload="mediaReady(this)" onerror="mediaReady(this,true)">`
+  :`<video class="catalog-media" muted playsinline preload="metadata" controls onloadeddata="mediaReady(this)" onloadedmetadata="mediaReady(this)" onerror="mediaReady(this,true)"><source src="${escapeHTML(item.media)}"></video>`;
 
   const preview={id:"Pratinjau",en:"Preview",zh:"预览"}[currentLanguage];
   const order={id:"Pesan Sekarang",en:"Order Now",zh:"立即下单"}[currentLanguage];
 
   return `
   <article class="card catalog-card">
-   ${mediaHTML}
+   <div class="media-wrap is-loading">${mediaHTML}</div>
    <div class="catalog-body">
     <span class="tag">${escapeHTML(categoryName(item.category))}</span>
     <h3>${escapeHTML(translatedTitle(item))}</h3>
     <p>${escapeHTML(translatedDescription(item))}</p>
-    <div class="price">${escapeHTML(item.price)}</div>
+    <div class="price">${escapeHTML(formatPrice(item))}</div>
     <div class="catalog-buttons">
      <button class="btn btn-secondary" onclick="openPreview('${item.id}')">${preview}</button>
      <button class="btn btn-primary" onclick="orderService('${item.id}')">${order}</button>
@@ -1453,27 +1921,50 @@ function filterCatalog(cat,button){
  renderCatalog();
 }
 
+let lastFocus=null;
+
 function openPreview(id){
  const item=CONFIG.catalog.find(i=>i.id===id);
  if(!item)return;
 
+ lastFocus=document.activeElement;
  document.getElementById("previewTitle").textContent=translatedTitle(item);
  const box=document.getElementById("previewMedia");
 
  if(item.mediaType==="image"){
-  box.innerHTML=`<img src="${escapeHTML(item.media)}" alt="${escapeHTML(translatedTitle(item))}">`;
+  box.innerHTML=`<div class="media-wrap preview is-loading"><img src="${escapeHTML(item.media)}" alt="${escapeHTML(translatedTitle(item))}" onload="mediaReady(this)" onerror="mediaReady(this,true)"></div>`;
  }else{
-  box.innerHTML=`<video controls autoplay playsinline style="width:100%"><source src="${escapeHTML(item.media)}"></video>`;
+  box.innerHTML=`<div class="media-wrap preview is-loading"><video controls autoplay muted playsinline style="width:100%" onloadeddata="mediaReady(this)" onloadedmetadata="mediaReady(this)" onerror="mediaReady(this,true)"><source src="${escapeHTML(item.media)}"></video></div>`;
  }
 
+ scheduleMediaFailsafe();
  document.getElementById("mediaModal").classList.add("open");
+ document.body.classList.add("modal-open");
+ document.getElementById("modalClose").focus();
 }
 
 function closePreview(event){
  if(event&&event.target!==document.getElementById("mediaModal"))return;
  document.getElementById("mediaModal").classList.remove("open");
+ document.body.classList.remove("modal-open");
  document.getElementById("previewMedia").innerHTML="";
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+ lastFocus=null;
 }
+
+/* Escape closes the dialog; Tab stays inside it */
+document.addEventListener("keydown",e=>{
+ const modal=document.getElementById("mediaModal");
+ if(!modal.classList.contains("open"))return;
+ if(e.key==="Escape"){closePreview();return;}
+ if(e.key==="Tab"){
+  const f=modal.querySelectorAll("button,video[controls],[href],input,[tabindex]:not([tabindex='-1'])");
+  if(!f.length)return;
+  const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ }
+});
 
 /* =========================================================
    ORDER SERVICES
@@ -1487,7 +1978,7 @@ function renderOrderServices(selectedIDs=[]){
   <input type="checkbox" value="${item.id}" ${selectedIDs.includes(item.id)?"checked":""}>
   <span>
    <strong>${escapeHTML(translatedTitle(item))}</strong>
-   <small>${escapeHTML(categoryName(item.category))} · ${escapeHTML(item.price)}</small>
+   <small>${escapeHTML(categoryName(item.category))} · ${escapeHTML(formatPrice(item))}</small>
   </span>
  </label>
  `).join("");
@@ -1516,6 +2007,8 @@ function getSelectedServices(){
 
 function orderService(id){
  showPage("order");
+ document.getElementById("orderSummary").classList.add("hidden");
+ document.getElementById("orderFormBox").classList.remove("hidden");
  renderOrderServices([id]);
  document.getElementById("serviceWarning").style.display="none";
  clearInvalid("field-services");
@@ -1531,18 +2024,40 @@ const requiredFields=[
  {id:"orderDetails",wrapper:"field-details"}
 ];
 
-function setInvalid(wrapper,message){
+const ERR={
+ "field-name":{id:"Nama wajib diisi.",en:"Name is required.",zh:"请输入姓名。"},
+ "field-phone":{id:"Nomor WhatsApp wajib diisi.",en:"WhatsApp number is required.",zh:"请输入 WhatsApp 号码。"},
+ "field-details":{id:"Detail pesanan wajib diisi.",en:"Order details are required.",zh:"请输入订单详情。"},
+ "field-phone-format":{id:"Format nomor WhatsApp tidak valid.",en:"Invalid WhatsApp number format.",zh:"WhatsApp 号码格式无效。"}
+};
+
+function setInvalid(wrapper,code){
  const field=document.getElementById(wrapper);
+ if(field.classList.contains("invalid")){field.classList.remove("invalid");void field.offsetWidth;}
  field.classList.add("invalid");
 
- if(message){
-  const error=field.querySelector(".error-text");
-  if(error)error.textContent=message;
+ const input=field.querySelector("input:not([type=checkbox]),textarea,select");
+ if(input)input.setAttribute("aria-invalid","true");
+
+ const error=field.querySelector(".error-text");
+ if(error&&code&&ERR[code]){
+  error.dataset.err=code;
+  error.textContent=ERR[code][currentLanguage];
  }
 }
 
 function clearInvalid(wrapper){
- document.getElementById(wrapper).classList.remove("invalid");
+ const field=document.getElementById(wrapper);
+ field.classList.remove("invalid");
+ const input=field.querySelector("input:not([type=checkbox]),textarea,select");
+ if(input)input.removeAttribute("aria-invalid");
+}
+
+/* Keep visible error messages in the active language */
+function refreshErrors(){
+ document.querySelectorAll(".error-text[data-err]").forEach(e=>{
+  e.textContent=ERR[e.dataset.err][currentLanguage];
+ });
 }
 
 requiredFields.forEach(item=>{
@@ -1561,11 +2076,7 @@ function validateOrder(){
   const input=document.getElementById(item.id);
 
   if(!input.value.trim()){
-   setInvalid(item.wrapper,tr({
-    "field-name":"Nama wajib diisi.",
-    "field-phone":"Nomor WhatsApp wajib diisi.",
-    "field-details":"Detail pesanan wajib diisi."
-   }[item.wrapper]));
+   setInvalid(item.wrapper,item.wrapper);
    valid=false;
    if(!firstInvalid)firstInvalid=input;
   }else{
@@ -1577,13 +2088,7 @@ function validateOrder(){
  const phoneValue=phone.value.trim();
 
  if(phoneValue&&!/^[+0-9\s()-]{8,20}$/.test(phoneValue)){
-  const msg={
-   id:"Format nomor WhatsApp tidak valid.",
-   en:"Invalid WhatsApp number format.",
-   zh:"WhatsApp 号码格式无效。"
-  }[currentLanguage];
-
-  setInvalid("field-phone",msg);
+  setInvalid("field-phone","field-phone-format");
   valid=false;
   if(!firstInvalid)firstInvalid=phone;
  }
@@ -1623,7 +2128,7 @@ function reviewOrder(){
  document.getElementById("sumServices").innerHTML=services.map(item=>`
  <div class="summary-service">
   <strong>${escapeHTML(translatedTitle(item))}</strong>
-  <small>${escapeHTML(categoryName(item.category))} · ${escapeHTML(item.price)}</small>
+  <small>${escapeHTML(categoryName(item.category))} · ${escapeHTML(formatPrice(item))}</small>
  </div>
  `).join("");
 
@@ -1716,7 +2221,7 @@ function confirmOrder(){
  const L=orderMessages[currentLanguage];
 
  const serviceList=services.map(s=>
- "- "+translatedTitle(s)+" ("+categoryName(s.category)+" — "+s.price+")"
+ "- "+translatedTitle(s)+" ("+categoryName(s.category)+" — "+formatPrice(s)+(currentLanguage!=="id"?" ≈ "+formatPrice(s,"IDR"):"")+")"
  ).join("\n");
 
  const message=
@@ -1729,7 +2234,7 @@ function confirmOrder(){
  L.reference+":\n"+(document.getElementById("referenceLink").value.trim()||L.none)+"\n\n"+
  L.ending;
 
- window.open("https://wa.me/"+destination+"?text="+encodeURIComponent(message),"_blank");
+ window.open("https://wa.me/"+destination+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
 
 /* =========================================================
@@ -1769,12 +2274,182 @@ function renderCrew(){
    INITIALIZATION
    ========================================================= */
 
+/* Form accessibility: names, autofill, error links */
+(function initForm(){
+ const attrs={
+  customerName:{name:"name",autocomplete:"name"},
+  customerPhone:{name:"phone",autocomplete:"tel",inputmode:"tel"},
+  orderDetails:{name:"details"},
+  targetDate:{name:"deadline"},
+  referenceLink:{name:"references"}
+ };
+ Object.keys(attrs).forEach(id=>{
+  const el=document.getElementById(id);
+  Object.keys(attrs[id]).forEach(a=>el.setAttribute(a,attrs[id][a]));
+ });
+
+ requiredFields.forEach(item=>{
+  const input=document.getElementById(item.id);
+  const error=document.getElementById(item.wrapper).querySelector(".error-text");
+  input.setAttribute("aria-required","true");
+  if(error){
+   error.id="err-"+item.id;
+   input.setAttribute("aria-describedby",error.id);
+  }
+ });
+
+ const group=document.getElementById("field-services");
+ const label=group.querySelector("label");
+ label.id="lbl-services";
+ group.setAttribute("role","group");
+ group.setAttribute("aria-labelledby","lbl-services");
+
+ /* A deadline in the past makes no sense */
+ const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ document.getElementById("targetDate").min=today;
+})();
+
+/* =========================================================
+   ANIMATION ENGINE
+   ========================================================= */
+
+const REVEAL_SELECTORS=[
+ ".hero > div:first-child > *",".hero-box",".section-head > *",
+ ".grid > .card",".catalog-grid > .card",".stats > .stat",
+ ".filter-row",".about-block",".about-grid > .division",
+ ".acronym-grid > .acronym",".crew-grid > .crew-card"
+].map(sel=>"main "+sel).join(",");
+
+let revealObserver=null;
+
+function prepareReveal(){
+ document.querySelectorAll(REVEAL_SELECTORS).forEach(el=>el.classList.add("reveal"));
+ observeReveals();
+}
+
+function observeReveals(){
+ const pending=document.querySelectorAll(".reveal:not(.in)");
+ if(!revealObserver||prefersReducedMotion){
+  pending.forEach(el=>el.classList.add("in"));
+  return;
+ }
+ pending.forEach(el=>revealObserver.observe(el));
+}
+
+if("IntersectionObserver" in window){
+ revealObserver=new IntersectionObserver(entries=>{
+  /* stagger by reading order within each batch of newly visible elements */
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>
+   a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
+  visible.forEach((e,i)=>{
+   e.target.style.setProperty("--i",Math.min(i,6));
+   e.target.classList.add("in");
+   revealObserver.unobserve(e.target);
+  });
+ },{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+}
+
+/* Cards and crew are re-rendered on filter / language change: animate the new ones */
+["renderCatalog","renderCrew"].forEach(name=>{
+ const original=window[name];
+ window[name]=function(){original.apply(this,arguments);prepareReveal();if(name==="renderCatalog"&&document.getElementById("catalog").classList.contains("active"))scheduleMediaFailsafe();};
+});
+
+/* Remove a media skeleton once its image/video has loaded (or failed) */
+function mediaReady(el,failed){
+ const wrap=el.closest&&el.closest(".media-wrap");
+ if(!wrap)return;
+ wrap.classList.remove("is-loading");
+ if(failed)wrap.classList.add("is-error");
+}
+
+/* Never leave a shimmer running forever (e.g. iOS does not preload video) */
+function scheduleMediaFailsafe(){
+ setTimeout(()=>{
+  document.querySelectorAll(".media-wrap.is-loading").forEach(w=>{if(w.querySelector("video"))w.classList.remove("is-loading");});
+ },4000);
+}
+
+/* First-load skeleton: stays until fonts are ready, at least 500ms so it never just flashes */
+const BOOT_MIN=800;
+function finishBoot(){
+ const main=document.querySelector("main");
+ const fonts=(document.fonts&&document.fonts.ready)
+  ?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2000))])
+  :Promise.resolve();
+
+ fonts.then(()=>{
+  setTimeout(()=>{
+   document.documentElement.classList.add("skel-out");
+   setTimeout(()=>{
+    document.documentElement.classList.add("anim-ready");
+    main.removeAttribute("aria-busy");
+   },prefersReducedMotion?0:260);
+  },Math.max(0,BOOT_MIN-performance.now()));
+ });
+}
+
+function swapAnimation(){
+ if(prefersReducedMotion||!document.documentElement.classList.contains("anim-ready"))return;
+ const main=document.querySelector("main");
+ main.classList.remove("lang-swap");
+ void main.offsetWidth;
+ main.classList.add("lang-swap");
+}
+
+document.querySelector("main").setAttribute("aria-busy","true");
+
+/* Header shadow + reading progress */
+(function(){
+ const header=document.querySelector("header");
+ let ticking=false;
+ function update(){
+  const y=window.scrollY;
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  header.classList.toggle("scrolled",y>8);
+  header.style.setProperty("--progress",max>0?Math.min(1,y/max):0);
+  ticking=false;
+ }
+ window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+ window.addEventListener("resize",update,{passive:true});
+ update();
+})();
+
+/* Cursor spotlight on cards (mouse only) */
+document.addEventListener("pointermove",e=>{
+ if(e.pointerType!=="mouse")return;
+ const card=e.target.closest&&e.target.closest(".card");
+ if(!card)return;
+ const r=card.getBoundingClientRect();
+ card.style.setProperty("--mx",(e.clientX-r.left)+"px");
+ card.style.setProperty("--my",(e.clientY-r.top)+"px");
+},{passive:true});
+
+["services","catalog","order"].forEach(id=>{
+ const head=document.querySelector("#"+id+" .section-head");
+ const note=document.createElement("p");
+ note.className="small currency-note";
+ note.hidden=true;
+ head.appendChild(note);
+});
+
 renderCatalog();
 renderOrderServices();
 renderCrew();
-setLanguage("id");
+
+let savedLanguage="id";
+try{savedLanguage=localStorage.getItem("krexoLang")||"id";}catch(e){}
+setLanguage(["id","en","zh"].includes(savedLanguage)?savedLanguage:"id");
+
+loadRates();
+
+/* Open the page named in the URL (#catalog, #order, ...) */
+showPage((location.hash||"#home").slice(1),{fromHistory:true});
+
+prepareReveal();
+finishBoot();
 
 </script>
 
-</body>  
+</body>
   </html>
